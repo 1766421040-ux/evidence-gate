@@ -17,6 +17,7 @@ def _check_adapter_metadata(adapter_path: Path, base_sha: str, adapter_sha: str)
     config_sha = sha256_file(adapter_path / "adapter_config.json")
     base_verified = False
     weight_verified = False
+    checkpoint = {}
     checkpoint_provenance = {}
     checkpoint_path = adapter_path / "checkpoint.json"
     if checkpoint_path.exists():
@@ -66,6 +67,9 @@ def _check_adapter_metadata(adapter_path: Path, base_sha: str, adapter_sha: str)
         if release.get("format") == "evidence-gate-release-manifest-v1":
             root = release_path.parent.parent.resolve()
             files = release["files"]
+            checkpoint_key = str(checkpoint_path.resolve().relative_to(root))
+            if files.get(checkpoint_key) != checkpoint_provenance.get("checkpoint_sha256"):
+                raise ValueError("Released adapter checkpoint checksum mismatch")
             for filename, actual in (("adapter_config.json", config_sha), ("adapter_model.safetensors", adapter_sha)):
                 relative = str((adapter_path / filename).resolve().relative_to(root))
                 if files.get(relative) != actual:
@@ -73,17 +77,18 @@ def _check_adapter_metadata(adapter_path: Path, base_sha: str, adapter_sha: str)
             # Published adapters have no adjacent run directory. Resolve their
             # training evidence through the existing release manifest, matching
             # by weight digest instead of relying on a folder naming convention.
+            verified_export = False
             for relative, expected_hash in files.items():
                 if not (relative.startswith("experiments/training/") and relative.endswith("/summary.json")):
                     continue
                 summary_path = (root / relative).resolve()
                 if not summary_path.is_relative_to(root):
                     raise ValueError("Release manifest path escapes the repository")
+                if sha256_file(summary_path) != expected_hash:
+                    raise ValueError("Released training summary checksum mismatch")
                 metadata = json.loads(summary_path.read_text(encoding="utf-8"))
                 if metadata.get("adapter_sha256") != adapter_sha:
                     continue
-                if sha256_file(summary_path) != expected_hash:
-                    raise ValueError("Released training summary checksum mismatch")
                 if metadata.get("binding", {}).get("model_sha256") != base_sha:
                     raise ValueError("Released adapter training base snapshot does not match inference base snapshot")
                 run_artifact = summary_path.with_name("artifact_manifest.json")
@@ -91,9 +96,30 @@ def _check_adapter_metadata(adapter_path: Path, base_sha: str, adapter_sha: str)
                 if files.get(artifact_relative) != sha256_file(run_artifact):
                     raise ValueError("Released training artifact manifest checksum mismatch")
                 run_hashes = json.loads(run_artifact.read_text(encoding="utf-8"))
+                # When dev selects the last step, the complete run can name
+                # the same weights but publish only its final checkpoint log.
+                # Verify that log against the selected checkpoint. It cannot
+                # stand in for the separate exported adapter manifest.
+                if not any(name.startswith("adapter/") for name in run_hashes):
+                    step = checkpoint_provenance.get("checkpoint_step")
+                    if (not step or metadata.get("format") != "evidence-gate-training-summary-v1"
+                            or metadata.get("optimizer_steps") != step
+                            or metadata.get("binding") != checkpoint["binding"]):
+                        raise ValueError("Released training record lacks a matching checkpoint")
+                    log = summary_path.with_name(f"checkpoint-step-{step:06d}.json")
+                    log_sha = checkpoint_provenance["checkpoint_sha256"]
+                    if (run_hashes.get(log.name) != log_sha or files.get(str(log.relative_to(root))) != log_sha
+                            or not log.is_file() or sha256_file(log) != log_sha):
+                        raise ValueError("Released full training checkpoint checksum mismatch")
+                    continue
                 if run_hashes.get("adapter/adapter_config.json") != config_sha:
                     raise ValueError("Released adapter config differs from its training artifact")
-                base_verified = weight_verified = True
+                if run_hashes.get("adapter/adapter_model.safetensors") != adapter_sha:
+                    raise ValueError("Released adapter weights differ from their training artifact")
+                verified_export = True
+            if not verified_export:
+                raise ValueError("Missing matching released training export")
+            base_verified = weight_verified = True
     return {**checkpoint_provenance, "adapter_config_sha256": config_sha,
             "adapter_training_binding_verified": base_verified and weight_verified}
 

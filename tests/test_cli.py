@@ -138,7 +138,8 @@ def test_published_adapter_resolves_release_training_binding(tmp_path):
     summary_path = tmp_path / "experiments" / "training" / "different-run-name" / "summary.json"
     artifact_path = summary_path.with_name("artifact_manifest.json")
     write_json(summary_path, {"adapter_sha256": weights_sha, "binding": {"model_sha256": "base"}})
-    write_json(artifact_path, {"adapter/adapter_config.json": config_sha})
+    write_json(artifact_path, {"adapter/adapter_config.json": config_sha,
+                               "adapter/adapter_model.safetensors": weights_sha})
     files = {str(path.relative_to(tmp_path)): sha256_file(path) for path in [adapter / "adapter_config.json", adapter / "adapter_model.safetensors", summary_path, artifact_path]}
     write_json(tmp_path / "artifacts" / "manifest.json", {"format": "evidence-gate-release-manifest-v1", "files": files})
     assert _check_adapter_metadata(adapter, "base", weights_sha)["adapter_training_binding_verified"] is True

@@ -1,0 +1,100 @@
+{
+  "format": "evidence-gate-calendar-repeat-v1",
+  "reason": "Require explicit exported weight hash in addition to adapter config. No retraining, changed input or score selection.",
+  "same_prompt_reproduction": true,
+  "first_protocol": {
+    "format": "evidence-gate-calendar-v1",
+    "purpose": "Diagnostic after V3.1. No retraining, model selection or changed release thresholds.",
+    "products": 12,
+    "rows": 1344,
+    "pairs": 672,
+    "actions": {
+      "abstain": 288,
+      "search": 288,
+      "answer": 672,
+      "clarify": 96
+    },
+    "views": [
+      "raw",
+      "filter",
+      "canonical",
+      "filter_canonical"
+    ],
+    "unique_messages": 2016,
+    "unique_by_view": {
+      "raw": 1344,
+      "filter": 768,
+      "canonical": 384,
+      "filter_canonical": 288
+    },
+    "scoring": "Original strict action/value/citation score. Count all rows, pairs and regressions.",
+    "prediction_reuse": "One greedy prediction per byte-identical public message sequence across all views.",
+    "data_sha256": "3e2dd223879acfdea32cc2a5fc692cf25af9e7365f6306aac4ed5fd304adda0c",
+    "links_sha256": "1b3cdfcb59cf4610f8e6c36e8c6fd06e28110d7bb9958a4582d4eccea88bea24",
+    "ordered_prompts_sha256": "44e5504ec37fbb39bf3aee8ad1edd103793f399a85961fe5e338bd43fa8c526e",
+    "inference": {
+      "device": "mps",
+      "batch_size": 8,
+      "max_new_tokens": 72,
+      "dtype": "bfloat16",
+      "decoding": "greedy",
+      "output_repair": false
+    },
+    "checkpoint": {
+      "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+      "base_snapshot_sha256": "74bf6dd08049d862b3bd56ac2a84a8e1980ae93acfad71612a9ea00548e887b7",
+      "base_files": {
+        "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "adapter_sha256": "8f4416485a369460f97b0cf47ec2e56e298588c46d3df60c3e94b31541715c19",
+      "checkpoint_step": 2400,
+      "checkpoint_sha256": "025da321c750ee4319e2086f378efcef888b6c45814ee31cbac3235770266771",
+      "training_data_sha256": "f684041829641485a06650ebb1b7152c9bf9851b08b05f47b0c50ebb520e3876",
+      "training_config_sha256": "0fce6557c90906eec4c7fdac6a96222e135ffa3c2e0f6b9491c03a83d5678781",
+      "adapter_config_sha256": "1b2f9300f84334d7d3024d34e77014d1f72e1c251ef5d434055b046ce814947d",
+      "adapter_training_binding_verified": true,
+      "base_dtype": "torch.bfloat16",
+      "adapter_dtypes": [
+        "torch.float32"
+      ]
+    },
+    "source_sha256": {
+      "scripts/calendar_probe.py": "02a8f01bdc5ed62fbc0954deac178cbb05f19a7e1852bad4ec997682263d9c20",
+      "src/evidence_gate/calendar_probe.py": "4083822eb8dc2f73623f7feee8455b8367f3672e5d996b1f4ac14f3ce93aac83",
+      "src/evidence_gate/temporal.py": "629985c1f8e4c0bbf8b5bb52784364e3497323d9a9d476a3a4e8728de9fd95e0",
+      "src/evidence_gate/data.py": "a2db3e0b351ed2b3f329ed41618a41759417ffd7b428e8f7fde4ba03d05eb711",
+      "src/evidence_gate/evaluation.py": "39adabdf16cb7eab666ea229e3003dc905ce91cbf47668bee6e92860cc31d89c",
+      "src/evidence_gate/hf_policy.py": "f4d8bf3368d5728ec3cd5336062e225f18e89118382b0f1499a0b3930dbfbe7c",
+      "src/evidence_gate/training.py": "5e6a47a9285110bf263aa1f4e9776ab3385b23d5b443586db4d3df29ece7024a"
+    }
+  },
+  "first_receipt": {
+    "started_utc": "2026-12-26T01:23:17.683290+00:00",
+    "ended_utc": "2026-12-26T01:29:37.562904+00:00",
+    "python": "3.12.16",
+    "versions": {
+      "torch": "2.14.1",
+      "transformers": "4.57.6",
+      "peft": "0.21.2"
+    },
+    "sha256": {
+      "protocol.json": "a8c65cd0e4c676e634cb47f56fc4a997b755d3bdbaed910a505cf0ff5babb2d3",
+      "predictions.jsonl": "de545e6f2d5af81958b60a2faec581fce04c0cb785eb5d22b91ff50d46cb6156",
+      "summary.json": "112c166c763884c693c882c73582a4bdaff32a3434911ba3df0d0debc32f9e96"
+    }
+  },
+  "first_receipt_sha256": "b8180767a49b0528a7e0d81a8de0d76d4b06c05963089538d7dba9ab579977ba",
+  "published_receipt_sha256": "b0361459999e44fd77846085674a8b715e27c1069f2bd427bfa517389bf6e11f",
+  "changed_protocol_source": "src/evidence_gate/hf_policy.py",
+  "unique_prompts_per_execution": 2016,
+  "matching_raw_outputs": 2016,
+  "changed_prediction_indexes": [],
+  "predictions_byte_identical": true,
+  "summary_byte_identical": true
+}

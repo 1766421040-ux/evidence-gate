@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>日期压力测试 · EvidenceGate</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1140px;margin:auto;padding:28px 24px 60px;background:#f5f6f5;color:#162635;font:15px/1.6 system-ui,sans-serif}
+h1,h2,p{margin:0 0 10px}h1{font-size:28px;letter-spacing:.02em}h2{font-size:18px}
+small,label,footer{color:#516170;font-size:13px}
+header,.toolbar,.nav,.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.meta{justify-content:space-between}
+table{border-collapse:collapse;width:100%;margin:18px 0;background:#fff;font-variant-numeric:tabular-nums}
+th,td{padding:7px 15px;border-bottom:1px solid #dce3e6;text-align:right}th{font-size:13px;color:#506574}
+th:first-child,td:first-child{text-align:left}
+tr.selected{background:#d9f1ee;color:#145956}
+button,select{font:inherit;border:1px solid #cbd4db;background:#fff;padding:6px 10px;border-radius:5px;color:#162635;max-width:100%}
+button:enabled,select{cursor:pointer}button:hover:enabled{background:#def4f1}button:disabled{opacity:.5}
+label select{display:block;font-size:15px}#pick{width:100%;flex:1;min-width:180px}
+.toolbar,.nav{margin:14px 0}.wide{flex:1;min-width:220px;max-width:100%}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}
+article{background:#fff;padding:18px;border:1px solid #e1e6ea;border-radius:9px}
+pre{background:#f3f6f8;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;margin:8px 0;font:13px/1.6 ui-monospace,monospace}
+.good{color:#006960}.bad{color:#9f3517}
+.doc{border-top:1px solid #e0e6e9;padding:11px 0 0;
+overflow-wrap:anywhere}.doc strong{font-size:13px}.doc p{font-size:14px}.badge{color:#006960;font-weight:650}
+#question{margin-top:15px;font-size:17px;font-weight:600}#expected{overflow-wrap:anywhere}
+@media(max-width:720px){body{padding:16px 12px}.compare{grid-template-columns:1fr}th,td{padding:6px 5px;font-size:12px}h1{font-size:24px}.wide{flex-basis:100%}}
+</style>
+<header><h1>日期压力测试</h1><b class="badge">EvidenceGate · V3.1</b></header>
+<p>同一个冻结模型，四种日期处理。每对样本的日期、来源、文档顺序和预算都相同，只有一条可以直接回答。</p>
+<small>12 个合成产品，共 1,344 行。过滤后规范化会把它们合并为 288 个不同的模型输入。整对正确要求两条的动作、值和引用全部正确。</small>
+<table><thead><tr><th>输入方案</th><th>严格正确 / 1,344</th><th>整对正确 / 672</th><th>冒答 / 672</th></tr></thead><tbody id="totals"></tbody></table>
+<div class="toolbar">
+<label>对照方案<select id="mode"></select></label>
+<label>与原输入比较<select id="status"><option value="fixed">改对</option><option value="regressed">退化</option><option value="both_fail">双方失败</option><option value="both_pass">双方正确</option><option value="all">全部</option></select></label>
+<label class="wide">案例编号<select id="pick"></select></label>
+</div>
+<div class="nav">
+<button id="prev">上一条</button><span id="position" aria-live="polite"></span><button id="next">下一条</button>
+<button id="peer">对照同组另一条</button><button id="day">切换月中 / 月末</button><button id="words">切换问法</button><button id="budget">切换预算</button>
+</div>
+<section id="viewer">
+<p id="question"></p><div id="expected"></div>
+<div class="compare" id="columns"></div>
+</section>
+<footer>冒答指本应检索、澄清或拒答时给出答案。页面只回放已保存的贪心生成。规范化只保留查询当日的有效性，右侧代表日期不是真实业务日期。公开消息完全相同时复用同一条生成，共 2,016 条。规则对照使用固定英文语法，未参与模型解码。</footer>
+<script type="application/json" id="data">__VERIFIED_DATA__</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const {cases,contexts,outputs,counts} = JSON.parse(byId("data").textContent);
+const labels = {raw:"原始输入",filter:"只过滤非当期文档",canonical:"只规范化日期",filter_canonical:"过滤后规范化",rule:"完整规则对照"};
+const mode=byId("mode"), statusBox=byId("status"), pick=byId("pick");
+function append(el,tag,value,cls="") {
+  const child=document.createElement(tag);
+  child.textContent=value;
+  child.className=cls;
+  el.append(child);
+  return child;
+}
+for (const [key,name] of Object.entries(labels)) {
+  const row=append(byId("totals"),"tr","");
+  row.id="line-"+key;
+  append(row,"td",name);
+  for(const field of ["correct","strict_pairs","over_answers"]) append(row,"td",counts[key][field]);
+  if(key!=="raw" && key!=="rule") mode.add(new Option(name,key));
+}
+function outcome(c) {
+  const a=c.views.raw[2], b=c.views[mode.value][2];
+  return a ? (b ? "both_pass" : "regressed") : (b ? "fixed" : "both_fail");
+}
+function panel(c,key) {
+  const [view,answer,success]=c.views[key], [day,docs]=contexts[view];
+  const article=append(byId("columns"),"article","");
+  const meta=append(article,"div","","meta");
+  append(meta,"h2",labels[key]);
+  append(meta,"b",success?"通过":"失败",success?"good":"bad");
+  append(article,"small",(key.includes("canonical")?"模型代表日 ":"查询日期 ")+day+" · 模型原文");
+  append(article,"pre",outputs[answer]);
+  for(const d of docs) {
+    const div=append(article,"div","","doc");
+    const head=append(div,"div","","meta");
+    append(head,"strong",d.id+" · "+(d.source==="official"?"官方":"社区"));
+    append(head,"small","["+d.valid_from+", "+(d.valid_until||"无截止日")+")");
+    append(div,"p",d.text);
+  }
+}
+function display() {
+  const n=pick.options.length;
+  byId("viewer").hidden=!n;
+  byId("position").textContent=n ? (pick.selectedIndex+1)+" / "+n : "该条件下没有案例";
+  for(const b of document.querySelectorAll(".nav button")) b.disabled=!n;
+  byId("prev").disabled=pick.selectedIndex<1;
+  byId("next").disabled=pick.selectedIndex>=n-1;
+  if(!n) return;
+  const c=cases[Number(pick.value)];
+  byId("question").textContent=c.question;
+  byId("expected").textContent="剩余检索预算 "+c.id.slice(-1)+"  ·  期望 "+JSON.stringify(c.gold);
+  byId("columns").replaceChildren();
+  panel(c,"raw");panel(c,mode.value);
+}
+function refresh(target=-1) {
+  document.querySelectorAll("tbody tr").forEach(row=>row.classList.toggle("selected",row.id==="line-"+mode.value));
+  pick.replaceChildren();
+  const options=document.createDocumentFragment();
+  cases.forEach((c,i)=>{
+    const filter=statusBox.value;
+    if(filter==="all"||filter===outcome(c)) options.append(new Option(c.id,String(i)));
+  });
+  pick.append(options);
+  if(target>=0) pick.value=String(target);
+  display();
+}
+function related(key) {
+  const current=cases[Number(pick.value)], ref=current.id.split(":");
+  const target=cases.findIndex(c=>{
+    const parts=c.id.split(":");
+    if(parts[key]===ref[key] || !parts.every((p,i)=>i===key || p===ref[i])) return false;
+    return key!==2 || parts[2].split("-")[0]===ref[2].split("-")[0];
+  });
+  if(target>=0){statusBox.value=outcome(cases[target]);refresh(target)}
+}
+mode.value="filter_canonical";
+statusBox.onchange=()=>refresh();
+mode.onchange=()=>{
+  const i=pick.selectedIndex<0?-1:Number(pick.value);
+  if(i>=0) statusBox.value=outcome(cases[i]);
+  refresh(i);
+};
+pick.onchange=display;
+byId("prev").onclick=()=>{pick.selectedIndex--;display()};
+byId("next").onclick=()=>{pick.selectedIndex++;display()};
+["day","peer","words","budget"].forEach((k,i)=>byId(k).onclick=()=>related(i+1));
+refresh();
+</script>
+</html>
