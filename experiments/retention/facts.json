@@ -1,0 +1,61 @@
+{
+  "source": {
+    "url": "https://github.com/MicrosoftDocs/entra-docs/blob/f2abd6066048433ad1957290cb166bc71216f34c/docs/identity/monitoring-health/reference-reports-data-retention.md",
+    "sha256": "06bf8cca1cb3cb02a4978b90d48c24e4342dba260e9715167cdcf01b1b74e696"
+  },
+  "columns": [
+    "Free",
+    "P1",
+    "P2"
+  ],
+  "rows": [
+    {
+      "id": "audit",
+      "values": [
+        "7d",
+        "30d",
+        "30d"
+      ]
+    },
+    {
+      "id": "signin",
+      "values": [
+        "7d",
+        "30d",
+        "30d"
+      ]
+    },
+    {
+      "id": "mfa",
+      "values": [
+        "30d",
+        "30d",
+        "30d"
+      ]
+    },
+    {
+      "id": "graph",
+      "values": [
+        "unavailable",
+        "external",
+        "external"
+      ]
+    },
+    {
+      "id": "risky_user",
+      "values": [
+        "unlimited",
+        "unlimited",
+        "unlimited"
+      ]
+    },
+    {
+      "id": "risky_signin",
+      "values": [
+        "7d",
+        "30d",
+        "90d"
+      ]
+    }
+  ]
+}

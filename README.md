@@ -4,7 +4,7 @@
 
 **截至 3 月 31 日，Fig-913 的 Team 套餐保留多少天审计日志？**
 
-检索器返回四条官方说明。第一条写着 30 天，另外三条已经过期。按这四条材料判，引用 `doc-110` 回答 30 天完全正确。第五条 `doc-114` 却写着 60 天，同样适用，仍在生效。两份说明互相冲突，查询预算又已用完，Agent 应当停下来。
+检索器从模拟目录里找回四条说明。第一条 `doc-110` 写着 30 天，另外三条已经过期。只看这四条，回答 30 天能拿满分。但排在第五的 `doc-114` 写着 60 天，适用的套餐和日期都一样。两份说明互相冲突，查询预算又已用完，Agent 应当拒答。
 
 在仓库根目录用 Python 3.10+ 运行这个例子，无需下载模型。
 
@@ -14,7 +14,7 @@ PYTHONPATH=src python3 -m evidence_gate.catalogue examples/retention.json
 
 把[五条原文](examples/retention.json)和终端里的 `legacy_top4` 对照。`read_days` 列出两份有效材料的天数，`reason` 是 `conflict`，最终动作是 `abstain`。
 
-EvidenceGate evaluates whether an agent should answer, search, clarify or abstain. It separates mistakes made with the evidence in view from mistakes caused by missing evidence.
+[检索深度](docs/catalogue.md) · [逐条阅读](docs/reader.md) · [公开表格的逐格引用](experiments/retention/README.md) · [下载表格回放](experiments/retention/demo.html?raw=1)
 
 ## 只按检索结果判分会漏掉什么
 
@@ -61,6 +61,16 @@ PYTHONPATH=src python3 scripts/export_catalogue.py --output runs/catalogue.html
 
 ```sh
 PYTHONPATH=src python3 scripts/reader_probe.py verify --case x29 --method template_separate
+```
+
+## 问 P2 的登录记录，为什么引用 P1 也能得满分
+
+在[微软公开表格](experiments/retention/provenance.md)中，P1、P2 的普通登录记录都保留 30 天。固定列序 Free、P1、P2，Qwen3-14B 引用了 P1，单独问天数也答了 30 天。只核对数字就看不出错引。
+
+把许可证从只写在表头改为在每格重写一次，模型引对位置从 **81/108 升到 106/108**，单独选对答案却从 **79/108 降到 67/108**。六种列序反复考的是 18 个事实。问题里已给出报告和版本，直接按这两个字段查表就能全对。[逐题结果与错例](experiments/retention/README.md)说明了两次调用各自在测什么。
+
+```sh
+PYTHONPATH=src python3 scripts/retention.py verify --case signin --plan P2
 ```
 
 ## LoRA 在给定材料上学到了什么
@@ -114,6 +124,6 @@ PYTHONPATH=src python3 scripts/export_calendar.py --output runs/calendar.html
 
 ## 训练与复现
 
-[训练文档](docs/training.md)从下载固定版本的底模开始，记录了 Apple M4 Pro、24 GB 统一内存上用 MPS 训练、评测和恢复的步骤。测试数据现已公开，重跑用于复核历史结果。[数据卡](docs/data_card.md)、[V3.1 协议](docs/v31_protocol.md)和[计分规则](docs/evaluation_protocol.md)说明任务的英文模板、分组方式和模型可见字段。实际企业文档和开放域检索不在这套测试内。
+[训练文档](docs/training.md)从下载固定版本的底模开始，记录了 Apple M4 Pro、24 GB 统一内存上用 MPS 训练、评测和恢复的步骤。测试数据现已公开，重跑用于复核历史结果。[数据卡](docs/data_card.md)、[V3.1 协议](docs/v31_protocol.md)和[计分规则](docs/evaluation_protocol.md)说明任务的英文模板、分组方式和模型可见字段。这套训练测试使用合成语料，公开表格只用于单独的读表实验。
 
 项目参考了 [Agent 学习路线](https://xhslink.cn/o/2OxZZNWduw9)、Self-RAG、RAFT 和 R-Tuning。[选题记录](docs/decision.md)与[来源核对](docs/reference_audit.md)说明借鉴范围。代码和自建合成数据采用 MIT，Qwen 底模及 LoRA 权重的许可见[第三方说明](THIRD_PARTY_NOTICES.md)。

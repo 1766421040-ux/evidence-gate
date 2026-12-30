@@ -26,3 +26,19 @@ The optional Qwen2.5-0.5B-Instruct base model is by the Qwen team and uses Apach
 The base weight is not redistributed. Published LoRA adapters are modifications produced by this project's local SFT,
 not official Qwen releases. Adapter licensing, provenance and limitations are stated in their model cards, with the
 upstream Apache-2.0 license included alongside them. Software MIT licensing does not replace model-weight terms.
+
+## Retention table
+
+The [18 normalized entries](experiments/retention/facts.json) are derived from
+[Microsoft Entra data retention](https://github.com/MicrosoftDocs/entra-docs/blob/f2abd6066048433ad1957290cb166bc71216f34c/docs/identity/monitoring-health/reference-reports-data-retention.md)
+by Microsoft Corporation and contributors. The [upstream README](https://github.com/MicrosoftDocs/entra-docs/blob/f2abd6066048433ad1957290cb166bc71216f34c/README.md)
+identifies [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for documentation.
+The repository-level [license file](https://github.com/MicrosoftDocs/entra-docs/blob/f2abd6066048433ad1957290cb166bc71216f34c/LICENSE)
+at this revision contains the MIT notice. We credit both sources here.
+We selected rows from two tables, assigned stable identifiers and condensed
+the footnotes into categories. See the [extraction notes](experiments/retention/provenance.md).
+The original article and Microsoft logos are not included.
+
+The [Qwen3-14B checkpoint](https://huggingface.co/Qwen/Qwen3-14B/tree/40c069824f4251a91eefaf281ebe4c544efd3e18)
+used for this separate evaluation is distributed by the Qwen team under Apache-2.0.
+This repository provides scores and checksums, without the model or tokenizer files.

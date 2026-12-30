@@ -1,0 +1,44 @@
+{
+  "header": {
+    "agree": 75,
+    "agreeAtRightValue": 15,
+    "agreeButWrongCell": 19,
+    "allOrders": 7,
+    "both": 56,
+    "cellOutside": 0,
+    "cellTokens": 27324,
+    "changed": 11,
+    "hidden": 15,
+    "n": 108,
+    "rightCell": 81,
+    "rightDirect": 79,
+    "rightValue": 96,
+    "valueOutside": 3,
+    "valueTokens": 31536,
+    "wrongPlanOnly": 24,
+    "wrongReportOnly": 3
+  },
+  "inline": {
+    "agree": 69,
+    "agreeAtRightValue": 0,
+    "agreeButWrongCell": 2,
+    "allOrders": 17,
+    "both": 67,
+    "cellOutside": 0,
+    "cellTokens": 30564,
+    "changed": 1,
+    "hidden": 0,
+    "n": 108,
+    "rightCell": 106,
+    "rightDirect": 67,
+    "rightValue": 106,
+    "valueOutside": 2,
+    "valueTokens": 34776,
+    "wrongPlanOnly": 0,
+    "wrongReportOnly": 2
+  },
+  "inlineVsHeader": {
+    "fixed": 27,
+    "lost": 2
+  }
+}

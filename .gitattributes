@@ -1,0 +1,6 @@
+# The replay receipt binds byte-for-byte hashes, including on Windows.
+experiments/retention/** text eol=lf
+src/evidence_gate/table.py text eol=lf
+scripts/retention.py text eol=lf
+scripts/retention_mlx.py text eol=lf
+scripts/retention_menu.py text eol=lf

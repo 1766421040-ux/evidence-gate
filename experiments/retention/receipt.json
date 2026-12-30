@@ -1,0 +1,11 @@
+{
+  "protocol": {
+    "facts.json": "2e28dfca2f99692403c11de1511d63e40846e398e3ea249dae1f3710c6d9f5ba",
+    "model.json": "5688ca69a17073b88ef35eceabfa8e3b5b824b8b4c9d5bb86ef43be90d6018b3",
+    "protocol.md": "024e1f6a04456017477d09177025d234fd5d36175e083e8361528aaccb94edc2",
+    "retention.py": "e4eea50925c8175e63060b0c9a017c7e3f330468c611b44ef6f444197d5241b8",
+    "retention_mlx.py": "94c408581c3939d153107b3767ceaa280dc0e4b8c4028d2924a084fd25b5cea0",
+    "table.py": "3ad00bfa982d01ad1bcece3ef43293af1e76baa38e4d934445d018c497d2d742"
+  },
+  "scores": "54cd056bae557b2fcc9b737225d57bdfe6a597f481e2088452ccb626821d557b"
+}
