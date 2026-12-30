@@ -2,13 +2,13 @@
 
 简体中文 · [English](README.en.md) · [![Verify EvidenceGate](https://github.com/1766421040-ux/evidence-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/1766421040-ux/evidence-gate/actions/workflows/ci.yml)
 
-**[在线演示 · 检查时区冲突](https://1766421040-ux.github.io/1766421040-ux/replay/evidence-gate.html)** · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
+**在线演示**　[检查时区冲突](https://1766421040-ux.github.io/1766421040-ux/replay/evidence-gate.html) · [找出 30 天背后的错引](https://1766421040-ux.github.io/1766421040-ux/replay/evidence-gate-retention.html) · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
 
 EvidenceGate 用来检查检索问答系统在什么情况下应该回答、继续搜索、请求澄清或拒答。它把一次决策放回原始材料中，分别检查检索器有没有漏掉关键条款、模型有没有读对数值，以及引用是否指向问题指定的产品、版本和日期。
 
 [下载证据核对页](https://raw.githubusercontent.com/1766421040-ux/evidence-gate/main/docs/witness.html) · [下载表格回放](experiments/retention/demo.html?raw=1) · [查看模型的三次错误](docs/demo.md)
 
-将前两个链接分别另存为 `.html` 文件，再用浏览器从本地打开。若已下载仓库，直接打开 [docs/witness.html](docs/witness.html) 即可核对证据。两份回放均可离线使用。
+将回放另存为 `.html` 文件即可离线使用。
 
 ![CST 查询的两种结果。按编号读前四条得到同一偏移，按地区轮询只读两条就找到冲突](docs/preview.png)
 
@@ -95,7 +95,9 @@ PYTHONPATH=src python3 scripts/export_catalogue.py --output runs/catalogue.html
 
 ## 公开表格中，答案正确也可能引错位置
 
-[微软 Entra 的这版表格](experiments/retention/provenance.md)中，P1、P2 的普通登录记录都保留 30 天。按 Free、P1、P2 排列时，问 P2，Qwen3-14B 选中了 P1。程序从所引单元格读出 30 天。另一次独立调用直接问天数，模型也选了 30 天。只核对数字会放过这次错引。
+[打开表格](https://1766421040-ux.github.io/1766421040-ux/replay/evidence-gate-retention.html)，选“登录”和 P2，保留 Free、P1、P2 的列序。先看模型选中了哪一格，再看天数。
+
+[微软 Entra 的这版表格](experiments/retention/provenance.md)中，P1、P2 的普通登录记录都保留 30 天。问的是 P2，Qwen3-14B 却选中了 P1。程序从所引单元格读出 30 天。另一次独立调用直接问天数，模型也选了 30 天。只核对数字会放过这次错引。
 
 | 计分方式 | 只在表头写许可证 | 每格重复许可证 |
 | --- | ---: | ---: |

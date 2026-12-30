@@ -2,13 +2,13 @@
 
 [简体中文](README.md) · English · [![Verify EvidenceGate](https://github.com/1766421040-ux/evidence-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/1766421040-ux/evidence-gate/actions/workflows/ci.yml)
 
-**[Inspect conflicting offsets (Chinese demo)](https://1766421040-ux.github.io/1766421040-ux/replay/evidence-gate.html)** · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
+**Demos in Chinese** · [Check time zones](https://1766421040-ux.github.io/1766421040-ux/replay/evidence-gate.html) · [Find a wrong citation](https://1766421040-ux.github.io/1766421040-ux/replay/evidence-gate-retention.html) · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
 
 EvidenceGate evaluates when a retrieval agent should answer, search again, ask for clarification, or abstain. It checks each decision against both the documents the agent saw and the full catalogue. This lets you trace a bad answer to a missed policy, a misread value, an expired document, or a citation to the wrong table cell.
 
 [Download the evidence replay](https://raw.githubusercontent.com/1766421040-ux/evidence-gate/main/docs/witness.html) · [Download the table replay](experiments/retention/demo.html?raw=1) · [Inspect the three model failures](docs/demo.md)
 
-Save either replay as an `.html` file and open it locally in a browser. From a checkout, open [docs/witness.html](docs/witness.html) directly. Both pages work offline. The interfaces and most detailed experiment notes are in Chinese.
+Save either replay as an `.html` file for offline use. Both interfaces are in Chinese.
 
 ![For CST, the first four records agree, but two regions already give conflicting UTC offsets](docs/preview.png)
 
@@ -95,7 +95,9 @@ The first command checks 970 saved generations. Open `runs/catalogue.html` to re
 
 ## Correct value, wrong table cell
 
-In the [pinned Microsoft Entra tables](experiments/retention/provenance.md), ordinary sign-in records have a retention period of 30 days for both P1 and P2. With columns ordered Free, P1, P2, Qwen3-14B selected P1 when asked for P2. The cited cell yielded 30 days. A separate call asking for the value also selected 30 days. Checking the number alone misses this error.
+[Try the sign-in example](https://1766421040-ux.github.io/1766421040-ux/replay/evidence-gate-retention.html) with P2 selected. Keep the column order Free, P1, P2.
+
+In the [pinned Microsoft Entra tables](experiments/retention/provenance.md), ordinary sign-in records have a retention period of 30 days for both P1 and P2. Qwen3-14B selected P1 when asked for P2. The cited cell yielded 30 days. A separate call asking for the value also selected 30 days. Checking the number alone misses this error.
 
 | Score | License in header only | License repeated in each cell |
 | --- | ---: | ---: |

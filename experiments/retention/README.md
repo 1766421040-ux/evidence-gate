@@ -1,6 +1,6 @@
 # 问的是 P2，引用 P1 也得了满分
 
-[下载离线页](demo.html?raw=1)后用浏览器打开，选“登录”、P2、Free–P1–P2。微软[这版文档](https://github.com/MicrosoftDocs/entra-docs/blob/f2abd6066048433ad1957290cb166bc71216f34c/docs/identity/monitoring-health/reference-reports-data-retention.md)给出的普通登录记录保留期如下。
+[在线核对](https://1766421040-ux.github.io/1766421040-ux/replay/evidence-gate-retention.html)或[下载离线页](demo.html?raw=1)，选“登录”、P2、Free–P1–P2。微软[这版文档](https://github.com/MicrosoftDocs/entra-docs/blob/f2abd6066048433ad1957290cb166bc71216f34c/docs/identity/monitoring-health/reference-reports-data-retention.md)给出的普通登录记录保留期如下。
 
 | 按显示顺序分配字母 | Free | P1 | P2 |
 | --- | --- | --- | --- |
