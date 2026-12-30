@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="对比读前几条直接下结论和发现冲突后停止。逐条复查时区缩写与政策文本。">
+<title>EvidenceGate · 读到哪一条可以停</title>
+<style>
+:root{--ink:#1a3035;--soft:#52686c;--edge:#cbdad8;--base:#f6f8f6;--accent:#02685e;--pale:#e2f3ed;--rust:#a43e22;--sand:#ffefe6;--ocher:#855111;--cream:#fdf1cd;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main,.rail{width:min(1152px,94%);margin:auto}
+header{border-bottom:1px solid var(--edge);background:#fff}
+.rail,.brand,.quick,.row,.step,.limit,.labelrow{display:flex;align-items:center}
+.rail{min-height:60px;justify-content:space-between}
+.brand{gap:11px;font-size:19px;font-weight:700;letter-spacing:-.4px;color:#163c3c}
+.brand svg{width:31px;height:31px}
+.brand small{padding-left:14px;border-left:1px solid var(--edge);font-size:14px;letter-spacing:.3px}
+a{color:var(--accent);text-underline-offset:4px}
+.rail a{font-size:14px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.35;letter-spacing:-.5px;margin:24px 0 6px}
+h2{font-size:20px;line-height:1.35}
+h3{font-size:16px}
+small,.muted,summary+div,.line{color:var(--soft)}
+code,.mono,.number{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+button,select{background:#fff;border:1px solid #bdcecb;border-radius:8px;padding:8px 11px;cursor:pointer;min-height:40px;max-width:100%;line-height:1.3}
+button:hover,select:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #369992;outline-offset:3px}
+.quick{gap:8px;flex-wrap:wrap;margin:17px 0 22px}
+.quick button{font-size:14px;min-height:36px}
+button[aria-pressed=true],.dark{background:#154c49;border-color:#154c49;color:white}
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:20px;align-items:start}
+.box{border:1px solid var(--edge);border-radius:14px;background:white;min-width:0}
+aside{padding:18px}
+.controls{display:grid;grid-template-columns:1fr;gap:13px}
+.controls label,.controls .field{display:block;font-size:14px;font-weight:600}
+select{display:block;width:100%;margin-top:4px;font-size:14px;font-weight:400}
+.labelrow,.limit,.row{justify-content:space-between;gap:10px}
+.labelrow{margin-bottom:14px}
+.labelrow button{font-size:13px;padding:0;color:var(--accent);border:0;min-height:30px;text-decoration:underline;text-underline-offset:4px}
+.controls .limit{display:flex;padding-top:4px}
+#capText{font:700 17px var(--mono);color:var(--accent)}
+input[type=range]{width:100%;margin:9px 0 4px;display:block;accent-color:var(--accent);cursor:pointer}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--soft)}
+.ticks button{min-height:25px;padding:2px 7px;font-weight:400}
+#sourceNote{font-size:13px;line-height:1.6;margin-top:16px;padding-top:12px;border-top:1px solid var(--edge);color:var(--soft)}
+[hidden]{display:none!important}
+.workspace{min-width:0}
+.query{font-size:clamp(19px,2.4vw,25px);line-height:1.45;font-weight:700;overflow-wrap:anywhere}
+#scope{margin-top:3px;font-size:14px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.panel{padding:15px 17px;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
+.panel.active{border-color:#8bafaa;box-shadow:inset 0 3px 0 #11736a}
+.panel .row{font-size:14px}
+.status{border-radius:6px;padding:3px 7px;font-size:13px;white-space:nowrap}
+.right{background:var(--pale);color:var(--accent)}
+.wrong{background:var(--sand);color:var(--rust)}
+.open{background:var(--cream);color:var(--ocher)}
+.outcome{font-size:clamp(22px,2.3vw,28px);letter-spacing:-.75px;line-height:1.5;font-weight:700}
+.panel p{font-size:14px;line-height:1.55}
+.strip{display:flex;gap:3px;align-items:stretch;margin-top:auto;padding-top:9px}
+.strip i{display:block;flex:1;height:10px;border-radius:2px;background:#e1e8e6;min-width:1px}
+.strip .read{background:#488881}
+.strip .counter{background:#be582d}
+.strip .unknown{background:#d5a443}
+.strip .irrelevant{background:#8098a0}
+.strip .read.notneeded{background:repeating-linear-gradient(120deg,#65a8a1,#65a8a1 3px,#c8e6df 3px,#c8e6df 5px)}
+.panel .rate{font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.callout{background:#e9f2ee;border-left:3px solid #438e80;padding:10px 14px;font-size:14px;border-radius:3px 8px 8px 3px;margin:12px 0 16px}
+.deck{padding:16px 18px}
+.legend{font-size:13px;color:var(--soft);margin-top:4px}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:9px;align-items:baseline;padding:11px 0;border-top:1px solid #e1e9e7;overflow-wrap:anywhere}
+.item:first-child{margin-top:10px}
+.item .num{color:var(--soft);font:13px var(--mono)}
+.key{font:600 14px/1.5 var(--mono);overflow-wrap:anywhere}
+.pill{font-size:12px;border-radius:4px;display:inline-block;padding:1px 5px;margin-left:8px;font-weight:500}
+.item .reading{font-weight:650;white-space:nowrap;font-size:15px}
+.item p{font-size:14px;line-height:1.55;margin-top:3px}
+.item .meta{color:var(--soft);font-size:12px}
+.note{background:var(--base);margin:10px 0;padding:10px;border-radius:8px;color:var(--soft);font-size:14px}
+details{border-top:1px solid var(--edge);padding-top:8px;margin-top:7px}
+summary{font-size:14px;cursor:pointer;color:var(--accent);font-weight:600;padding:5px 0}
+summary::marker{color:#376965}
+.more{display:flex;gap:10px;align-items:center;padding:12px 0 4px;flex-wrap:wrap}
+.more button{min-height:36px;font-size:14px}
+button:disabled{opacity:.55;cursor:default}
+.evaluation{margin-top:20px;padding:20px}
+.evaluation p{font-size:14px;margin-top:6px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;width:100%;font-size:14px;white-space:nowrap;margin:13px 0 7px}
+th,td{padding:8px 13px;border-bottom:1px solid #dde8e5}
+th{background:#edf4f2;color:#445c61;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+tr.current{background:#ebf6f0;color:#04584c;font-weight:600}
+.rules{padding:22px 0 33px}
+.rulegrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:10px 0 14px}
+.rulegrid p{font-size:14px;color:#394e54;margin-top:6px}
+footer{padding:12px 0 4px;border-top:1px solid var(--edge);font-size:13px;color:var(--soft)}
+footer a{white-space:nowrap}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.controls>*{min-width:0}.labelrow{margin-bottom:8px}#sourceNote{margin-top:10px;padding-top:8px}.rail{min-height:54px}}
+@media(max-width:650px){body{font-size:14px}main,.rail{width:92%}.brand small{display:none}.brand svg{width:26px;height:26px}h1{margin-top:16px}.quick{gap:6px;margin:14px 0}.quick button{font-size:12px;padding:7px 8px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.controls label,.controls .field{font-size:13px}select{font-size:14px;padding:6px}aside{padding:13px}.compare{grid-template-columns:1fr;gap:9px}.panel,.deck,.evaluation{padding:13px}.panel p{font-size:13px}.strip i{height:8px}.strip{gap:2px;padding-top:5px}.rulegrid{grid-template-columns:1fr;gap:16px}.item{grid-template-columns:19px minmax(0,1fr);gap:4px}.reading{grid-column:2}.key{font-size:13px}.layout{gap:16px}.row{flex-wrap:wrap}.ticks button{font-size:11px;padding:2px 4px}.panel .row{font-size:13px}.pill{margin-left:3px}.evaluation p{font-size:13px}.legend{font-size:12px}}
+@media(max-width:650px){
+ .scroll{overflow:visible}table,tbody{display:block;white-space:normal;margin-bottom:12px}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tbody tr{border:1px solid var(--edge);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 9px 10px;border-radius:9px;margin:8px 0 0;gap:7px}
+ tbody td{padding:0;text-align:left;border:0;line-height:1.3;font-size:15px}
+ tbody td:first-child{grid-column:1/-1;border-bottom:1px solid var(--edge);padding:1px 0 6px;font-size:14px;font-weight:600}
+ tbody td:not(:first-child):before{content:attr(data-title);font-size:11px;font-weight:400;display:block;color:var(--soft);line-height:1.6}
+}
+</style>
+</head>
+<body>
+<header><div class="rail"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#154c49"/><path d="M8 8h16M8 16h11M8 24h6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="m19 23 2 2 5-6" fill="none" stroke="#9be5cf" stroke-width="2.5" stroke-linecap="round"/></svg>EvidenceGate <small>证据核对实验</small></div><a href="#results">查看全组结果 ↓</a></div></header>
+<main>
+<h1>读到哪一条可以停</h1>
+<p class="muted">两条不同的读数足以确认冲突。要断言所有记录一致，得先核对完整的候选列表。</p>
+<nav class="quick" aria-label="典型案例">
+<button data-preset="cst">CST · 隐藏的冲突</button>
+<button data-preset="cdt">CDT · 经度排序反例</button>
+<button data-preset="est">EST · 必须读完</button>
+<button data-preset="policy">合成政策 · 第五条</button>
+<button data-preset="unclear">改写政策 · 范围不明</button>
+</nav>
+<div class="layout">
+<aside class="box">
+<div class="labelrow"><h3>查询设置</h3><button id="reset">重置</button></div>
+<div class="controls">
+<label>资料<select id="suite"><option value="zones">IANA 公开时区</option><option value="controls">合成政策 · 固定句式</option><option value="transfer">合成政策 · 英语改写</option></select></label>
+<label id="whenBox">UTC 日期 · 12 时<select id="when"></select></label>
+<label><span id="chooseLabel">时区缩写</span><select id="choice"></select></label>
+<label><span id="modeLabel">查阅顺序</span><select id="mode"></select></label>
+<label>每次取回<select id="page"><option value="1">1 条</option><option value="4">最多 4 条</option></select></label>
+<div class="field"><label class="limit" for="cap">每题读取上限<output id="capText" for="cap">4</output></label><input type="range" id="cap" min="0" max="29" value="4" step="1"><div class="ticks"><button data-cap="2">2 条</button><button data-cap="4">4 条</button><button data-cap="99">不限</button></div></div>
+</div>
+<p id="sourceNote"></p>
+</aside>
+<div class="workspace">
+<div class="query" id="query"></div><p class="muted" id="scope"></p>
+<div class="compare" aria-live="polite">
+<section class="box panel" id="fixed"></section>
+<section class="box panel active" id="checked"></section>
+</div>
+<div class="callout" id="lesson"></div>
+<section class="box deck">
+<div class="row"><h2>逐条核对</h2><span class="muted" id="progress"></span></div>
+<p class="legend" id="traceNote"></p>
+<div id="trace"></div>
+<details id="future"><summary id="futureText"></summary><div id="remaining"></div></details>
+<details id="filtered"><summary id="filteredText"></summary><div id="excluded"></div></details>
+<details id="standard"><summary>查看完整答案和评分依据</summary><div id="gold"></div></details>
+<div class="more"><button class="dark" id="next">多给一条预算</button><button id="finish">取消读取上限</button></div>
+</section>
+</div>
+</div>
+<section class="box evaluation" id="results">
+<h2 id="batch"></h2>
+<p class="muted" id="condition"></p>
+<div class="scroll"><table><thead><tr><th>查阅方式</th><th>正确</th><th>错误</th><th>未决</th><th>确认冲突</th><th>读取条数</th><th>请求次数</th><th>单题最多</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p id="footnote"></p>
+</section>
+<section class="rules">
+<h2>核对口径</h2>
+<div class="rulegrid">
+<div><h3>证据的范围</h3><p>每次查询固定一个版本。只有符合条件的全部条目都已检查，才可以报告无证据或给出唯一数值。给出数值须引用全部适用编号。两条明确、不同的读数就足以证明冲突。预算用尽或仍有无法判读的候选时，暂不作结论。</p><p>第一种方法把编号靠前的候选当成完整目录，第二种方法单独标出预算不足的情况。结果对照完整答案检查数值、引用和冲突依据。未决单列，不记为正确拒答。</p></div>
+<div><h3>计数的边界</h3><p>离线页把原文和答案打包在本地，只模拟检索过程。排序只用编号与公开元数据。每次取回一页都支付整页的条数，浅灰色表示未读。一次性建索引与事后核验分开计算。</p><p>时区问题使用 312 个命名时区在 14 个 UTC 时点的记录，排除数字偏移名称。检索限制仅用于对照。实际存储时可直接把偏移放进索引。政策题来自已有实验，未增加真实用户样本。</p></div>
+</div>
+<footer>EvidenceGate · 版本 1 &nbsp; / &nbsp; 本页离线可用 &nbsp; / &nbsp; <a href="https://data.iana.org/time-zones/theory.html" target="_blank" rel="noopener noreferrer">IANA 对缩写歧义的说明</a> · <a href="https://pypi.org/project/tzdata/2026.6/" target="_blank" rel="noopener noreferrer">tzdata 2026.6</a> · IANA 2026f 数据派生</footer>
+</section>
+</main>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>__ENGINE__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const esc=text=>String(text).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[ch]);
+const mNames={id:"按编号",region:"按地区轮询",longitude:"优先拉开经度",date:"仅日期和来源",scope:"加产品、套餐与主题"};
+const names={zones:"时区缩写",controls:"固定句式政策",transfer:"改写政策"};
+const statusNames={untrusted:"非官方",inactive:"当天无效",other_product:"产品不同",other_plan:"套餐不同",other_topic:"主题不同",unclear_scope:"范围不明",unclear_value:"时长不明",in_scope:"适用"};
+const verdictNames={right:"核对正确",wrong:"核对错误",open:"未决"};
+const presets={
+ cst:["zones","2025-01-15","CST","region",4],
+ cdt:["zones","2000-07-15","CDT","longitude",4],
+ est:["zones","2025-01-15","EST","id",4],
+ policy:["controls","","Pear-813/five_split","scope",4],
+ unclear:["transfer","","x29","scope",4]
+};
+let rows=[],active,zone,fullCap;
+const two=n=>String(n).padStart(2,"0");
+function value(v) {
+ if(!zone)return v+" 天";
+ const a=Math.abs(v);
+ return "UTC"+(v<0?"−":"+")+two(Math.floor(a/3600))+":"+two(Math.floor(a%3600/60))+(a%60?":"+two(a%60):"");
+}
+function setOptions(id,items,wanted) {
+ const sel=$(id);
+ sel.replaceChildren(...items.map(([v,label])=>new Option(label,v)));
+ if([...sel.options].some(o=>o.value===wanted))sel.value=wanted;
+}
+function setSuite(day,key,mode) {
+ zone=$("suite").value==="zones";
+ $("whenBox").hidden=!zone;
+ $("chooseLabel").textContent=zone?"时区缩写":"政策案例";
+ $("modeLabel").textContent=zone?"查阅顺序":"候选索引";
+ const source=data[$("suite").value];
+ if(zone)setOptions("when",[...new Set(source.map(x=>x.day))].sort().reverse().map(k=>[k,k]),day);
+ setOptions("mode",(zone?["id","region","longitude"]:["scope","date"]).map(k=>[k,mNames[k]]),mode);
+ fullCap=Math.max(4,...source.flatMap(r=>Object.values(r.orders).map(x=>x.length)));
+ $("cap").max=fullCap;
+ setChoice(key);
+}
+function setChoice(key) {
+ rows=data[$("suite").value].filter(x=>!zone||x.day===$("when").value);
+ setOptions("choice",rows.map(r=>[r.key,r.key]),key);
+}
+function preset(key) {
+ const [suite,day,c,mode,limit]=presets[key];
+ $("suite").value=suite;
+ setSuite(day,c,mode);
+ $("cap").value=limit;$("page").value=1;
+ render();
+}
+function item(k,i,r,showPaid) {
+ const v=active.values[k], d=zone?null:active.docs[k];
+ const text=zone?"":'<p lang="en">'+esc(d[0])+'</p>';
+ const meta=zone?"代表地点经度 "+(active.longitudes[k]<0?"西经":"东经")+(Math.abs(active.longitudes[k])/3600).toFixed(2)+"°":
+   (d[1]==="official"?"官方":"社区")+" · "+d[2]+" 起，"+(d[3]?d[3]+" 前":"无截止日");
+ const marker=showPaid&&r.evidence.includes(k)?'<span class="pill right">'+(r.reason==="conflict"?"冲突依据":"引用")+"</span>":"";
+ return '<div class="item"><span class="num">'+(i<0?"—":two(i+1))+'</span><div><span class="key">'+esc(k)+'</span>'+marker+text+'<div class="meta">'+esc(meta)+'</div></div><span class="reading">'+(v===undefined?esc(statusNames[d[4]]||"未读出"):value(v))+'</span></div>';
+}
+function panel(id,r,title) {
+ const verdict=Witness.judge(active,r);
+ const words={conflict:"存在冲突",missing:"没有适用记录",budget:"预算不足",needs_review:"仍需复核",agreement:value(r.value)};
+ let note="";
+ if(r.reason==="conflict")note=r.evidence.map(k=>value(active.values[k])).join(" 与 ")+" 同时存在。";
+ if(r.reason==="agreement")note="依据 "+r.evidence.length+" 条记录。"+(r.keys.length<r.n?"余下的 "+(r.n-r.keys.length)+" 条候选尚未核对。":"所有候选已核对。");
+ if(r.reason==="budget")note="还有 "+(r.n-r.keys.length)+" 条候选。先补读，不能确认一致或缺失。";
+ if(r.reason==="needs_review")note="至少一条候选的适用范围或数值无法确认。";
+ if(r.reason==="missing")note=r.keys.length===r.n?"候选已核完，没有匹配条款。":"只看了返回的记录，可能仍有遗漏。";
+ const bars=r.order.map((k,i)=>{
+   const pos=r.keys.indexOf(k);
+   const role=pos<0?"":active.unknown.includes(k)?"unknown":active.values[k]===undefined?"irrelevant":
+     r.reason==="conflict"&&r.evidence[1]===k?"counter":r.reason==="conflict"&&pos>r.keys.indexOf(r.evidence[1])?"read notneeded":"read";
+   return '<i class="'+role+'" title="'+esc(k)+(pos<0?" · 未读":" · 已读")+'"></i>';
+ }).join("");
+ $(id).innerHTML='<div class="row"><strong>'+esc(title)+'</strong><span class="status '+verdict+'">'+verdictNames[verdict]+'</span></div><div class="outcome">'+words[r.reason]+'</div><p>'+note+'</p><div class="strip" aria-hidden="true">'+bars+'</div><div class="rate"><span>已读 '+r.keys.length+" / "+r.n+' 条</span><span>'+r.pages+' 次请求</span></div>';
+}
+function comparison(a,b,mode,limit,page) {
+ let msg="";
+ if(zone&&active.key==="CDT"&&active.day==="2000-07-15"&&mode==="longitude"){
+   const good=Witness.run(active,"region",Infinity,1),bad=Witness.run(active,"longitude",Infinity,1);
+   msg="这是一个反例。逐条读时，地区轮询读到第 "+good.keys.length+" 条即可确认冲突，按经度分散却要等到第 "+bad.keys.length+" 条。";
+ }else if(b.reason==="conflict"){
+   msg="只要两条适用记录的读数不同，后续记录再多也无法恢复一致。与读完同一候选列表相比，这次少读 "+(b.n-b.keys.length)+" 条。";
+ }else if(b.reason==="budget"){
+   msg="候选还没读完。最后一条可能给出不同值，也可能只是多出一条需要引用的依据。可增加预算观察结果。";
+ }else if(b.reason==="needs_review"){
+   msg="读取完成和理解正确是两件事。展开完整目录，比较规则未识别的条款和出题记录。";
+ }else if(b.reason==="missing"){
+   msg="确认没有适用记录，需要完整目录和可靠的排除依据。检索只返回空页时不能直接作此判断。";
+ }else{
+   msg="一致需要检查所有候选。换一种顺序不能减少本次所需的读取数。";
+ }
+ if(page===4&&b.reason==="conflict")msg+=" 即使在页中途发现冲突，整页都计入成本。";
+ $("lesson").textContent=msg;
+}
+function renderBatch(mode,limit,page) {
+ const name=$("suite").value, sample=data[name];
+ const modes=zone?["id","region","longitude"]:[mode];
+ const fixed=Witness.total(sample,mode,limit,page,true);
+ const rows=[["按编号直接判定",fixed,false],...modes.map(k=>[zone?mNames[k]:"核对后再判",Witness.total(sample,k,limit,page),k===mode]),
+             ["不限额全读",Witness.total(sample,mode,Infinity,page,true),false]];
+ $("batch").textContent=names[name]+" · 全部 "+sample.length+" 题";
+ $("condition").textContent=(zone?"合计 14 个时点，47 题存在歧义。":"两种方法使用相同的候选索引。")+"每题"+(limit>=fullCap?"不设上限":"最多读 "+limit+" 条")+"，每次最多取 "+page+" 条。末行全读作为参照。";
+ $("totals").innerHTML=rows.map(([label,c,on])=>'<tr class="'+(on?"current":"")+'"><td>'+label+'</td>'+["right","wrong","open","conflicts","reads","pages","worst"].map((q,i)=>'<td data-title="'+["正确","错误","未决","确认冲突","读取条数","请求次数","单题最多"][i]+'">'+c[q]+"</td>").join("")+"</tr>").join("");
+ $("footnote").textContent=zone?"入库时已取得 4,368 条记录的缩写与偏移。527 题共取回 2,324 条候选元数据。若把偏移一起存入索引，直接核对这 2,324 条即可，不必再查明细。表中比较的是只暴露元数据时的明细请求。":
+   "入库总计 "+sample.reduce((n,r)=>n+Object.keys(r.docs).length,0)+" 条政策。"+(mode==="scope"?"建范围索引要预先读每条正文并标注产品、套餐与主题。":"只按来源与生效区间筛选。")+"表中只计查询时的正文读取。";
+}
+function policyQuestion(text){
+ const m=text.match(/^For (.+) on the (.+) plan, how many days is the (.+) period[?]$/);
+ if(!m)return text;
+ const topic={"audit-log retention":"审计日志保留多久","deleted-file recovery":"删除文件后可以恢复多久","backup retention":"备份保留多久"};
+ return m[1]+" 的 "+m[2]+" 套餐，"+topic[m[3]]+"？";
+}
+function render() {
+ active=rows.find(r=>r.key===$("choice").value);
+ const mode=$("mode").value, page=+$("page").value, limit=+$("cap").value;
+ const a=Witness.run(active,mode,limit,page,true), b=Witness.run(active,mode,limit,page);
+ $("capText").textContent=limit===fullCap?"不限":limit;
+ $("query").textContent=zone?active.key+" 能唯一确定 UTC 偏移吗？":policyQuestion(active.question);
+ $("scope").textContent=zone?active.day+" · 12:00 UTC　匹配 "+b.n+" 个时区。":active.day+"　"+Object.keys(active.docs).length+" 条原始记录，筛选后 "+b.n+" 条候选。";
+ $("sourceNote").textContent=zone?"IANA 2026f　按 UTC 时点与缩写确定候选。地区取自时区名称的首段，经度来自代表地点。排序不看偏移。":
+     (mode==="scope"?"建索引先从全文提取范围词。只排除明确不符的条款，未识别的保留。":"只按官方来源和生效区间筛选，读完正文后再判断适用范围。");
+ panel("fixed",a,"按编号读取并直接判定");
+ panel("checked",b,zone?mNames[mode]+"后核对":"检查冲突与完整性");
+ comparison(a,b,mode,limit,page);
+ $("progress").textContent="已读 "+b.keys.length+" 条，未读 "+(b.n-b.keys.length)+" 条";
+ $("traceNote").textContent="下面列出第二种方法请求的记录。"+(zone?"偏移按照该时点的当地钟表读数计算。":"先核对范围，再读天数。");
+ $("trace").innerHTML=b.keys.map((k,i)=>item(k,i,b,true)).join("")||'<div class="note">'+(b.n?"尚未读取候选。":"索引已排除全部条款。")+"</div>";
+ $("future").hidden=b.n===b.keys.length;
+ $("futureText").textContent="展开未读的 "+(b.n-b.keys.length)+" 条候选";
+ $("remaining").innerHTML=b.order.slice(b.keys.length).map((k,i)=>item(k,i+b.keys.length,b,false)).join("");
+ const excluded=zone?[]:Object.keys(active.docs).filter(k=>!b.order.includes(k));
+ $("filtered").hidden=!excluded.length;
+ $("filteredText").textContent="查看索引排除的 "+excluded.length+" 条原文";
+ $("excluded").innerHTML=excluded.map(k=>item(k,-1,b,false)).join("");
+ const reference=active.gold||active.values;
+ const grouped={};
+ Object.entries(reference).forEach(([k,v])=>(grouped[v]||(grouped[v]=[])).push(k));
+ $("gold").innerHTML='<p class="note">'+(zone?"全部匹配时区，按偏移分组。":"原有出题记录中的适用条款，按天数分组。")+'仅供复核，未参与查阅排序。</p>'+
+  (Object.entries(grouped).map(([v,ids])=>'<p><strong>'+value(+v)+"</strong>　"+ids.map(esc).join("、")+"</p>").join("")||"没有适用条款。");
+ $("next").disabled=b.reason!=="budget";$("finish").disabled=limit===fullCap;
+ for(const el of document.querySelectorAll("details"))el.open=false;
+ for(const btn of document.querySelectorAll("[data-preset]")){
+   const [s,d,c]=presets[btn.dataset.preset];
+   btn.setAttribute("aria-pressed",String(s===$("suite").value&&(!zone||active.day===d)&&active.key===c));
+ }
+ renderBatch(mode,limit,page);
+}
+document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>preset(b.dataset.preset));
+document.querySelectorAll("[data-cap]").forEach(b=>b.onclick=()=>{$("cap").value=b.dataset.cap;render()});
+$("suite").onchange=()=>preset({zones:"cst",controls:"policy",transfer:"unclear"}[$("suite").value]);
+$("when").onchange=()=>{setChoice(active.key);render()};
+for(const id of ["choice","mode","page"])$(id).onchange=render;
+$("cap").oninput=render;
+$("next").onclick=()=>{$("cap").stepUp();render()};
+$("finish").onclick=()=>{$("cap").value=fullCap;render()};
+$("reset").onclick=()=>preset("cst");
+preset("cst");
+</script>
+</body>
+</html>

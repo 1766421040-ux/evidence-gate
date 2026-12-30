@@ -1,0 +1,33 @@
+{
+  "id": "witness-v1",
+  "decision": "A conflict needs two explicit matches with different values. Agreement, missing and lack of a unique readable value require a complete snapshot. Report incomplete evidence and unparsed records separately.",
+  "unit": "One query in a fixed catalogue. No trained estimator. No statistical independence assumed.",
+  "policy": {
+    "data": ["designed", "transfer"],
+    "new_holdout": false,
+    "filters": ["official_on_date", "scope_hints"],
+    "order": "ascending document ID",
+    "judge": "Independent ID-to-days keys. Require reason and evidence, including exact full citation set for an agreement."
+  },
+  "zones": {
+    "source": "https://pypi.org/project/tzdata/2026.6/",
+    "file": "tzdata-2026.6-py2.py3-none-any.whl",
+    "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+    "iana": "2026f",
+    "zones": "All rows of zone1970.tab. No legacy aliases added.",
+    "years": [1970, 1980, 1990, 2000, 2010, 2020, 2025],
+    "months": [1, 7],
+    "instant": "15th of the month at 12:00:00 UTC",
+    "queries": "Every observed nonempty ASCII alphabetic abbreviation at each instant, case-sensitive. Numeric names excluded before evaluation.",
+    "value": "UTC offset in seconds for a zone at a UTC instant",
+    "orders": ["id", "region", "longitude"],
+    "controls": "Uniform random permutation exact expected cost and witness probability. Full offset materialization. Worst-case reading order with all agreeing first."
+  },
+  "bench": {
+    "budgets": [0, 1, 2, 4, 8, 16, null],
+    "page_sizes": [1, 4],
+    "primary": "At four body reads, distinguish certified conclusions, unresolved, and wrong conclusions. With no cap, report total, worst case and per-conflict cost.",
+    "cost": "Count every body requested including all records in a page. Report ingestion, loaded candidate headers and index projections separately. No latency claims.",
+    "comparison": "Ordinary fixed prefix, conflict-first stopping on ID order, alternative orders for public zones, and exhaustive reads with the same candidate set. No tuning against labels."
+  }
+}

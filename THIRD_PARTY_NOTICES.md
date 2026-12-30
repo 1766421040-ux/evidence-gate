@@ -42,3 +42,20 @@ The original article and Microsoft logos are not included.
 The [Qwen3-14B checkpoint](https://huggingface.co/Qwen/Qwen3-14B/tree/40c069824f4251a91eefaf281ebe4c544efd3e18)
 used for this separate evaluation is distributed by the Qwen team under Apache-2.0.
 This repository provides scores and checksums, without the model or tokenizer files.
+
+## Time zone transfer experiment
+
+The observations in [zones.json](experiments/witness/zones.json) and the corresponding entries in
+[witness.html](docs/witness.html) are derived by this project from the official
+[tzdata 2026.6 wheel](https://pypi.org/project/tzdata/2026.6/#files) (IANA tzdb 2026f).
+This project converted representative coordinates to signed longitude in arcseconds, read TZif entries at
+14 UTC instants, and extracted the abbreviations and UTC offsets in seconds. These are observations from
+that version of the database. No upstream Python implementation, wheel or operating-system timezone file
+is bundled. The observations are used for evaluation only.
+
+See the [IANA tzdb license](https://data.iana.org/time-zones/tzdb/LICENSE) for the public-domain timezone
+data and the exceptions listed there. The Python distribution is licensed under Apache-2.0. This project
+retains its [copyright and license notice](experiments/witness/NOTICE-tzdata.txt) and
+[full license](experiments/witness/LICENSE-APACHE.txt). The project's MIT license applies to the new code.
+The [protocol](experiments/witness/protocol.json) fixes the input digest, and the
+[reproduction guide](docs/witness.md) documents reconstruction.

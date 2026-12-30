@@ -18,7 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/test_viewer_metrics.cjs
+      - run: node --test tests/test_viewer_metrics.cjs tests/test_witness_replay.cjs
+      - run: python scripts/export_witness.py
       - run: evidence-gate audit data/main/train.jsonl data/main/dev.jsonl data/main/test.jsonl
       - run: python scripts/verify_artifacts.py
       - run: python scripts/verify_v31_release.py --root .
