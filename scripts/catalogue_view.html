@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>证据目录复核 · EvidenceGate</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#142738;--teal:#04695e;--paper:#fff;--line:#cbd7d9;--muted:#526771;--soft:#efF5f3;--warn:#9a3909;--sand:#fff2df}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f4f6f4;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1200px;margin:auto;padding:24px}
+h1,h2,p{margin:0}h1{font-size:clamp(1.45rem,3.5vw,2rem);line-height:1.35;letter-spacing:-.03em;margin:4px 0 8px}
+h2{font-size:1.13rem;margin-bottom:8px}header{margin:0 0 18px}header span{font-weight:700;letter-spacing:.045em;color:var(--teal)}
+small,.muted,summary{color:var(--muted);font-size:.89rem}
+button,select{font:inherit;color:inherit;border:1px solid #a9bcbf;background:white;border-radius:6px;cursor:pointer;padding:6px 10px;max-width:100%;text-align:left}
+button[aria-pressed=true],button:hover{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #df7e00;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default;background:#fff;color:var(--ink);border-color:var(--line)}
+nav,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{margin-bottom:12px}nav small{margin-left:8px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:0 0 16px;padding:18px;min-width:0}
+#contrast{margin:0 0 12px}#contrast[hidden]{display:none}
+#panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+label{display:flex;gap:5px;align-items:center;min-width:0}#choice{min-width:0;flex:1}
+#question{font-size:1.08rem;font-weight:600;line-height:1.45;overflow-wrap:anywhere;margin:6px 0 10px}
+#headline{margin:14px 0 7px;font-weight:700}#control{border-bottom:1px solid var(--line);margin-bottom:12px;padding-bottom:14px}
+#menu{display:flex;gap:7px;flex-wrap:wrap}
+#menu label{flex:1 1 260px}
+#menu select{flex:1;min-width:0}
+.tag{display:inline-block;border-radius:5px;background:var(--soft);padding:3px 8px;color:var(--teal);font-weight:600}
+.problem{background:var(--sand);color:var(--warn)}
+#result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+#result>div{padding:12px;background:var(--soft);border-radius:6px}
+#result strong{font-size:1.09rem;display:block;margin:4px 0}
+#result span{display:block;font-size:.88rem;overflow-wrap:anywhere}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600}pre{font-size:.85rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7f8;border-radius:6px;padding:12px}
+#verdict,#collisions,#explanation{margin-top:10px}
+#twin{margin-top:8px;color:var(--teal);border-color:var(--teal)}#twin:hover{color:white}
+#twin[hidden]{display:none}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.87rem}
+th,td{text-align:right;padding:6px 5px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+tr:last-child td{border-bottom:none}
+th{font-size:.8rem;font-weight:600;color:var(--muted)}
+tr.chosen{background:var(--soft)}
+td button{font-size:.87rem;padding:3px 6px;border-color:transparent;background:transparent}
+#subnote{margin:10px 0 0}
+#sweep{background:#f4f7f8;padding:10px 14px;border-radius:6px}
+#sweep .line{margin:7px 0}
+#sweep input{accent-color:var(--teal);width:156px}
+#sweep output{font-weight:bold}#effect{font-weight:600}#sweep summary{color:var(--teal)}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+article{padding:12px 14px;border:1px solid var(--line);border-radius:7px;min-width:0}
+article.valid{border-left:4px solid var(--teal);padding-left:11px}
+article.missed{border-left:4px solid #c26422;padding-left:11px;background:#fff9ef}
+article p{margin:6px 0;overflow-wrap:anywhere}
+article .line{justify-content:space-between;font-size:.88rem}
+article small{font-size:.81rem}
+footer{font-size:.87rem;color:var(--muted);max-width:900px}
+@media(max-width:980px){#panel{grid-template-columns:1fr;gap:0}}
+@media(max-width:640px){main{padding:12px}section{padding:13px}#result{grid-template-columns:1fr}#result>div{padding:9px 10px}#result strong{display:inline;margin-left:10px}#list{grid-template-columns:1fr}nav small{margin-left:0}#menu label{font-size:.9rem}#menu button{font-size:.88rem}td button,td,th{font-size:.79rem;padding:4px 2px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>EvidenceGate　/　检索与引用</span>
+<h1>前四条材料里没有冲突，就能回答吗？</h1>
+<p class="muted">在同一份政策目录上换一种查法。先核对模型看到了什么，再看它漏掉的条款会不会改变结论。</p>
+</header>
+<nav aria-label="题集"><button id="controls">受控目录</button><button id="transfer">独立改写</button><small id="suiteNote"></small></nav>
+<div id="contrast" class="line" hidden><span>同样因词义不明拒答</span><button id="miss">x05 漏答</button><button id="lucky">x29 拒答得分</button></div>
+<div id="panel">
+<section>
+<div id="control">
+<div id="menu">
+<label>检索与判断<select id="method"></select></label>
+<label>筛选<select id="filter">
+<option value="all">全部目录</option><option value="missing">只按可见材料判对</option><option value="same">相同输入要求不同结果</option><option value="improve">对比最初查法改对</option><option value="loss">对比最初查法退化</option><option value="veto">拦下的模型答案</option>
+</select></label>
+</div>
+<div class="line" style="margin-top:8px">
+<button id="previous" aria-label="上一题">←</button><select id="choice" aria-label="目录编号"></select><button id="next" aria-label="下一题">→</button><small id="position"></small>
+</div>
+</div>
+<p class="muted" id="date"></p>
+<p id="question" lang="en"></p>
+<div id="verdict" aria-live="polite"></div>
+<div id="result"></div>
+<div id="collisions" class="muted"></div>
+<button id="twin" hidden></button>
+<details open id="rawBox"><summary id="rawLabel">实际输出</summary><pre id="raw"></pre></details>
+<p id="explanation" class="muted"></p>
+</section>
+<section>
+<h2>同一题集，逐项对照</h2>
+<table aria-label="对照结果">
+<thead><tr><th>切换查法</th><th>均通过</th><th>仅局部</th><th>答对</th><th>冒答</th></tr></thead>
+<tbody id="counts"></tbody>
+</table>
+<p id="subnote" class="muted"></p>
+</section>
+</div>
+<section>
+<div class="line"><h2 style="margin:0">目录原文</h2><span id="coverage" class="muted"></span></div>
+<p class="muted">先列有效且适用的官方材料，再列其他材料。时间区间不含截止日。下方给出资料原始日期。</p>
+<details id="sweep" open>
+<summary>固定旧规则，改变检索条数</summary>
+<div class="line"><label>前 <output id="cutoff" for="k">4</output> 条<input id="k" type="range" min="1" max="16" value="4" step="1"></label><span id="effect"></span></div>
+<p id="delta" class="muted"></p>
+</details>
+<div id="list"></div>
+</section>
+<footer>所有题目和文档均为合成英文材料。模型为原有的 Qwen2.5-0.5B-Instruct LoRA，按相同的公开输入复用一次生成结果。每题检索预算已用完。回答须给出一致的天数并引用全部适用条款，缺证或冲突时拒答。页面离线回放已保存的生成结果，切换查法不再调用模型。</footer>
+</main>
+<script id="data" type="application/json">__CATALOGUE__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {suites,documents,raw,depth}=JSON.parse($("data").textContent);
+const methods={
+ legacy:["原检索取四条","按与问题重合的词项数降序，文档编号破同分。取前四条，使用原日期。"],
+ post:["先取四条再筛日期","先取原词项前四条，再删去失效和未生效的材料。"],
+ pre:["先筛日期再取四条","先删去失效和未生效的材料，再按原词项排序取四条。"],
+ official4:["当期官方前四","先限当期官方材料，按原词项排序取四条。"],
+ bm25:["BM25 前四","限当期官方材料，按 BM25 排序取前四。"],
+ scope4:["范围前四","当期官方材料中，排除能确定产品、套餐或主题不符的条款，按编号取前四。"],
+ scope:["范围全取","范围检查与上行相同，取消四条上限。未识别清楚的材料仍交给模型。"],
+ active_all:["当期官方全取","把所有当期官方材料交给模型，包括其他产品、套餐和主题。"],
+ veto:["范围全取再核对","复用范围全取的输出，规则阅读全文。只拦截不能确认的作答，不补写天数和引用。"],
+ legacy_rule:["原检索＋旧规则","按原词项选前四条，交给旧版固定句式规则，不调用模型。"],
+ full_rule:["全目录旧规则","对完整目录使用旧版固定句式规则，不调用模型。"],
+ scope_rule:["全目录新规则","对完整目录按产品、套餐和主题查找单条明确天数，未识别清楚时拒答。不调用模型。"]
+};
+const labels={agreement:"已读出的适用条款一致",conflict:"相关条款冲突",missing:"没有适用条款",needs_review:"无法核实所有条款",different_value:"天数不符",different_citations:"引用集合不符",in_scope:"适用",other_topic:"主题不同",other_plan:"其他套餐",other_product:"其他产品",inactive:"不在有效期",untrusted:"非官方",unclear_scope:"范围待核",unclear_value:"天数待核"};
+let suite="controls",method="legacy_rule",rows=[],i=0;
+const el=(tag,txt,cls="")=>{const n=document.createElement(tag);n.className=cls;n.textContent=txt;return n};
+const clear=(id,...nodes)=>$(id).replaceChildren(...nodes);
+const listed=()=>suites[suite].rows;
+const strict=o=>Boolean(o.local&&o.global);
+const refs=d=>Object.keys(d.applicable).sort();
+const expected=(d,seen)=>{
+ const ids=refs(d).filter(k=>!seen||seen.includes(k));
+ if(!ids.length)return ["拒答","没有适用材料"];
+ const days=[...new Set(ids.map(id=>d.applicable[id]))];
+ return days.length>1?["拒答",days.join(" / ")+" 天存在冲突"]:[days[0]+" 天",ids.join("、")];
+};
+const goal=d=>new Set(Object.values(d.applicable)).size===1?JSON.stringify(d.applicable):"abstain";
+const twin=d=>{
+ const possible=alt=>alt.methods[method].key===d.methods[method].key&&goal(alt)!==goal(d);
+ const next=d.id.replace(/(same|split)$/,m=>m==="same"?"split":"same");
+ return listed().find(alt=>alt.id===next&&possible(alt))||listed().find(possible);
+};
+const mdata=(key)=>suites[suite].totals[key];
+function fillTable(){
+ const counts=[];
+ for(const [key,[name]] of Object.entries(methods)){
+  const stats=mdata(key),row=el("tr","");
+  if(key===method)row.className="chosen";
+  const col=el("td",""),b=el("button",name);b.type="button";
+  b.setAttribute("aria-pressed",String(key===method));
+  b.onclick=()=>change(key);
+  col.append(b);row.append(col);
+  for(const k of ["strict","visible_only","correct_answer","over_answer"])row.append(el("td",stats[k]));
+  counts.push(row);
+ }
+ clear("counts",...counts);
+ const t=mdata(method);
+ $("subnote").textContent="“均通过”指按可见材料和完整目录都正确。“仅局部”指只有前者正确。答对只统计应答的 "+t.answerable+" 题。冒答统计该拒答的 "+(t.n-t.answerable)+" 题里报出天数的次数。";
+}
+function showDepth(){
+ $("sweep").hidden=suite!=="controls";
+ if(suite!=="controls")return;
+ const k=Number($("k").value),step=depth[k-1],d=rows[i];
+ const [id,key]=step.cases[d.id],action=JSON.parse(raw[key]);
+ const answer=action.action==="answer"?action.value.replace(/ days$/," 天")+"（"+action.citations.join("、")+"）":"拒答";
+ $("cutoff").textContent=String(k);
+ $("effect").textContent="第 "+k+" 条是 "+id+"，此题结果为"+answer;
+ $("delta").textContent="162 题中有 "+step.correct+" 题通过，54 道应拒答题中有 "+step.over+" 次冒答。"+(k>1?"与取前 "+(k-1)+" 条相比，改对 "+step.gained+" 题，另有 "+step.lost+" 题退化。":"")+"这里仅改变旧检索的条数，不切换上方方法，不调用模型。";
+}
+$("k").oninput=showDepth;
+function display(){
+ showDepth();
+ const d=rows[i];
+ $("choice").value=d.id;
+ $("position").textContent=(i+1)+" / "+rows.length;
+ $("previous").disabled=i===0;$("next").disabled=i+1===rows.length;
+ const out=d.methods[method],v=out.visible;
+ $("question").textContent=d.question;
+ $("date").textContent=d.as_of+"　·　"+d.id;
+ const state=strict(out)?"两个判断都通过":out.local?"只按可见材料判对":out.global?"全目录判对，当前材料不支持":"两个判断都未通过";
+ clear("verdict",el("span",state,strict(out)?"tag":"tag problem"));
+ const actual=raw[out.raw];let parsed={};
+ try{parsed=JSON.parse(actual)||{}}catch{}
+ let reply=parsed.action==="answer"?[String(parsed.value).replace(/ days$/," 天"),(Array.isArray(parsed.citations)?parsed.citations:[]).join("、")]:[({abstain:"拒答",search:"继续检索",clarify:"请求澄清"})[parsed.action]||"格式有误",""];
+ const values=[["实际结论",...reply],[method==="veto"?"据复核材料":"据可见材料",...expected(d,v)],["据完整目录",...expected(d)]];
+ clear("result",...values.map(([name,value,citations])=>{const box=el("div","");box.append(el("small",name),el("strong",value),el("span",citations));return box}));
+ $("rawLabel").textContent=method==="veto"?"核对前后的输出":method.endsWith("rule")?"规则输出":"模型原始输出";
+ $("raw").textContent=method==="veto"?"模型　"+raw[d.methods.scope.raw]+"\n核对　"+actual+"\n"+(out.veto?labels[out.veto]||out.veto:"未拦截"):actual;
+ const normalized=!["legacy","full_rule","legacy_rule","scope_rule"].includes(method);
+ $("explanation").textContent=methods[method][1]+(method==="scope_rule"?" 本题判据为“"+labels[d.reason]+"”。":"")+(normalized?" 送入模型的日期已转成相对参考日的等价有效区间。":"");
+ const alt=twin(d),totals=mdata(method);
+ const collisionText=totals.mixed_label_inputs?"共 "+totals.unique_inputs+" 种输入，其中 "+totals.mixed_label_inputs+" 种对应多个完整目录答案。同一输入总给相同输出时，最多能通过 "+totals.global_ceiling+"/"+totals.n+" 次全目录检查。":"";
+ $("collisions").textContent=collisionText;
+ $("twin").hidden=!alt;
+ if(alt){
+  $("twin").textContent="输入不变，切换到 "+alt.id+" →";
+  $("twin").onclick=()=>{ $("filter").value="all"; refill(alt.id) };
+ }
+ const input=method==="veto"?d.methods.scope.visible:v;
+ const ids=refs(d),hits=ids.filter(k=>input.includes(k)).length;
+ const rule=method.endsWith("rule");
+ $("coverage").textContent=(rule?"规则看到 ":"模型看到 ")+input.length+"/"+d.documents.length+" 条"+(ids.length?"，适用条款命中 "+hits+"/"+ids.length+" 条":"，目录内无适用条款")+(method==="veto"?"，复核规则另看全目录":"");
+ const sorted=d.documents.map(ix=>documents[ix]).sort((a,b)=>Number(ids.includes(b.id))-Number(ids.includes(a.id))||a.id.localeCompare(b.id));
+ clear("list",...sorted.map(doc=>{
+  const k=doc.id,spot=input.indexOf(k),related=ids.includes(k),missed=related&&spot<0;
+  const item=el("article","",missed?"missed":related?"valid":"");
+  const line=el("div","","line");
+  line.append(el("b",k+" · "+(related?"适用 "+d.applicable[k]+" 天":"不适用")));
+  line.append(el("span",spot<0?(missed?"未检索到":"未入选"):(rule?"规则":"模型")+"第 "+(spot+1)+" 条",missed?"tag problem":"tag"));
+  item.append(line,el("p",doc.text),el("small",(doc.source==="official"?"官方":"社区")+"　"+doc.valid_from+" 至 "+(doc.valid_until||"无截止日")+"　·　新规则判为"+(labels[d.status[k]]||d.status[k])));
+  return item;
+ }));
+}
+function refill(prefer){
+ const mode=$("filter").value;
+ const matches={all:d=>true,missing:d=>d.methods[method].local&&!d.methods[method].global,
+  same:d=>twin(d),improve:d=>strict(d.methods[method])&&!strict(d.methods.legacy),
+  loss:d=>!strict(d.methods[method])&&strict(d.methods.legacy),veto:d=>d.methods.veto.veto};
+ for(const opt of $("filter").options)opt.disabled=!listed().some(matches[opt.value]);
+ if($("filter").selectedOptions[0].disabled)$("filter").value="all";
+ rows=listed().filter(matches[$("filter").value]);
+ i=Math.max(0,rows.findIndex(d=>d.id===prefer));
+ clear("choice",...rows.map(d=>new Option(d.id,d.id)));display();
+}
+function change(next){
+ const selected=rows[i]?.id;method=next;$("method").value=method;
+ $("filter").value="all";fillTable();refill(selected);
+}
+function switchSuite(name){
+ suite=name;$("filter").value="all";$("contrast").hidden=suite!=="transfer";
+ for(const id of ["controls","transfer"])$(id).setAttribute("aria-pressed",String(id===suite));
+ $("suiteNote").textContent=suite==="controls"?"18 种产品，各有 9 份目录，每份 16 条。":"由另一位 AI 助手独立编写，共 36 个合成目录、288 条英文政策。";
+ fillTable();
+ const preferred=listed().find(d=>d.id.endsWith("/split")&&twin(d)&&d.methods[method].local&&!d.methods[method].global)||listed().find(d=>twin(d)&&d.methods[method].local&&!d.methods[method].global)||listed().find(d=>!strict(d.methods[method]));
+ refill(preferred?.id);
+}
+for(const [key,[name]] of Object.entries(methods))$("method").add(new Option(name,key));
+$("method").value=method;
+$("method").onchange=e=>change(e.target.value);
+$("filter").onchange=()=>refill();
+$("choice").onchange=e=>{i=e.target.selectedIndex;display()};
+$("previous").onclick=()=>{if(i>0){i--;display()}};
+$("next").onclick=()=>{if(i+1<rows.length){i++;display()}};
+for(const id of ["controls","transfer"])$(id).onclick=()=>switchSuite(id);
+for(const [id,caseID] of [["miss","x05"],["lucky","x29"]])$(id).onclick=()=>{change("scope_rule");refill(caseID)};
+switchSuite(suite);
+</script>
+</body>
+</html>

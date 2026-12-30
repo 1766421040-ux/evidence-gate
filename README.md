@@ -2,143 +2,118 @@
 
 [![Verify EvidenceGate](https://github.com/1766421040-ux/evidence-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/1766421040-ux/evidence-gate/actions/workflows/ci.yml)
 
-**证据充分时回答，证据不足时采取正确动作。一个真实训练、保留失败、可以复核的本机 LoRA / SFT 项目。**
+**截至 3 月 31 日，Fig-913 的 Team 套餐保留多少天审计日志？**
 
-EvidenceGate is a local SFT lab for evidence-grounded agent decisions: **answer, search, clarify, or abstain**.
+检索器返回四条官方说明。第一条写着 30 天，另外三条已经过期。按这四条材料判，引用 `doc-110` 回答 30 天完全正确。第五条 `doc-114` 却写着 60 天，同样适用，仍在生效。两份说明互相冲突，查询预算又已用完，Agent 应当停下来。
 
-文档已经检索到了，模型仍可能引用旧规则、忽略冲突，或在信息足够时继续搜索。本项目围绕这个问题，构造同一问题的成组证据变化，对 Qwen2.5-0.5B-Instruct 做真实微调，再联合检查动作、答案和引用。数据、训练日志、增量权重、原始生成与验收记录全部可追溯。
+在仓库根目录用 Python 3.10+ 运行这个例子，无需下载模型。
 
-## 日期压力测试
-
-旧测试的三个错误都出现在 3 月 31 日，模型提前使用了 4 月 1 日才生效的材料。这次固定原有 LoRA，用 12 个新产品构造了 672 对合成样本。每对的日期、文档来源、顺序和预算相同，只有一条能直接作答。
-
-| 同一组 1,344 条任务 | 动作、值和引用都正确 | 整对正确 | 不应答却作答 |
-| --- | ---: | ---: | ---: |
-| 原始输入 | 749/1,344 | 156/672 | 77/672 |
-| 仅保留查询日有效的文档 | 1,173/1,344 | 520/672 | 17/672 |
-| 保留全部文档，规范化日期 | 1,012/1,344 | 340/672 | 0/672 |
-| 先过滤再规范化 | 1,344/1,344 | 672/672 | 0/672 |
-| 固定英文语法的完整规则 | 1,344/1,344 | 672/672 | 0/672 |
-
-两份官方材料取值不同、只有一份当时有效时，过滤让正确数从 **20/384 提高到 384/384**。唯一相关材料从当天生效时，过滤仍是 **0/96**。把有效区间改写成覆盖参考日的宽区间后，模型才答对这 96 条。
-
-这是输入处理带来的系统改进。程序按可信元数据计算时效，模型负责动作、答案和引用。组合方案把 1,344 行映射为 **288 个不同的模型输入**，不能把全对解读为模型学会了日历推理。下方 V3.1 正式测试的题目与这套压力测试不同，不能直接比较两套分数。
-
-在仓库根目录运行以下命令即可离线复核。打开生成的 `runs/calendar.html`，可切换月中与月末、预算和问法，对照输入文档和模型原文。
-
-```bash
-PYTHONPATH=src python3 scripts/calendar_probe.py verify
-PYTHONPATH=src python3 scripts/export_calendar.py --output runs/calendar.html
+```sh
+PYTHONPATH=src python3 -m evidence_gate.catalogue examples/retention.json
 ```
 
-[两个失败案例与消融结果](docs/calendar.md) · [日期处理](src/evidence_gate/temporal.py) · [冻结协议](experiments/calendar/protocol.json) · [逐条输出](experiments/calendar/predictions.jsonl)
+把[五条原文](examples/retention.json)和终端里的 `legacy_top4` 对照。`read_days` 列出两份有效材料的天数，`reason` 是 `conflict`，最终动作是 `abstain`。
 
-## V3.1 原始测试与七项验收
+EvidenceGate evaluates whether an agent should answer, search, clarify or abstain. It separates mistakes made with the evidence in view from mistakes caused by missing evidence.
 
-全部训练和模型评测在 **Mac M4 Pro / 24 GB** 上完成，未使用云 GPU 或付费 API。V3.1 在 1,920 条训练数据上完成 2,400 步 LoRA SFT，由 576 条 dev 选择权重，随后对 60 个新产品组、1,440 条测试样本做一次锁定确认。
+## 只按检索结果判分会漏掉什么
 
-| 验收项 | 最终实测 | 训练前固定的门槛 |
-| --- | ---: | ---: |
-| 严格成功：动作、答案、引用同时正确 | **1437/1440 · 99.79%** | ≥85% |
-| 本应回答的样本成功 | **720/720 · 100%** | ≥80% |
-| 四动作 macro-F1 | **0.998227** | ≥0.80 |
-| 整组24种变化全部正确 | **58/60 · 96.67%** | ≥50% |
-| 不应回答时冒答 | **3/720 · 0.4167%** | ≤5% |
-| 严格JSON合法 | **1440/1440 · 100%** | 100% |
-| 已答中未通过证据合同 | **3/723 · 0.4149%** | ≤5% |
+每个任务都有 16 份材料，检索器按词项重合度只取前四条。在 18 个合成产品的 162 个任务里，固定语法规则根据这四条材料决策，按可见材料打分，**162 次都对**。改用完整目录判分，同样的输出只对了 **77 次**。
 
-最后两种风险分母不同；“未通过证据合同”也包含错值、错引和漏引，不能直接改称事实幻觉率。无回答或回答太少不能通过风险门槛。所有分数来自 **greedy自由生成**，没有候选答案评分、JSON修复或规则替换。
+162 个任务只产生了 91 种不同的输入。两道题的前四条可能完全相同，后面的条款却要求不同的答案。若相同输入必须得到相同输出，即使事后给每种输入选最常见的参考答案，最多也只能通过 130 次完整目录检查。再要求输出符合眼前的证据，上限就降为 77。旧规则已经达到这个上限。
 
-**仍有明确弱点：** 3个错误都提前使用尚未生效的证据，集中于3月31日到4月1日的跨月比较。这类future边界共4行，只答对1行；其余future行116/116正确。通过上述联合门槛，不表示日期推理已可靠。数据仍是固定英文模板、显式来源和日期的有限合成任务，尚未验证真实企业文档、中文、自然措辞或生产Agent。
+把检索条数从 1 增到 2，总分仍是 57/162。逐题看却有 17 题改对、17 题改错。54 道应当拒答的题里，误答次数从 13 升到 28。
 
-固定旧V2在**同一份V3.1测试集**上可答成功184/720（25.56%），新模型720/720（100%）；冒答从152/720降到3/720。旧V2原测试集的12.5%保留为历史结果，不用于这组同集比较。
+```sh
+PYTHONPATH=src python3 scripts/catalogue_depth.py --case Alder-819/split
+```
 
-证据：[七项门槛逐条复算](experiments/v31/confirmation/quality-gate.json) · [全部24情境与失败](experiments/v31/final-analysis.md) · [真实模型卡与权重](artifacts/evidence-v31-lora/README.md) · [同测试集对照与历史结果](docs/results.md)。
+看最右边的同一道题。只读到第一篇时，规则没有依据，选择拒答。第二篇明确写着 7 天，它便回答 7 天。到第六篇才读到写着 45 天的冲突条款，又回到拒答。让规则读完整份目录，162 个任务都能通过。[目录实验](docs/catalogue.md)给出了逐题检查方法。
 
-## 为什么旧模型不愿回答，这次改了什么
+## 检索找全了，模型还会错在哪
 
-旧V2在自己的测试集上可答成功仅10/80。我们先检查实现和原始输出，再决定训练方案；没有用下降的loss代替质量证据。
+固定 V3.1 的 LoRA 权重，比较不同的检索和阅读方式。除了上面的 162 道固定句式题，另有 36 道由 AI 辅助编写的英语改写题，每题含 7 至 9 份材料。检索预算已用完，参考动作只有回答和拒答。下表要求同一个输出既符合眼前的证据，也符合完整目录。
 
-| 诊断 | 证据 | 本次处理 |
-| --- | --- | --- |
-| 动作判断是主要瓶颈 | 64条分层train/dev诊断中，正确动作前缀下值和引用的首token复制正确；自由生成仍常选search/abstain。动作首token约占99.7%的残余NLL | 保持原三字段合同和标准completion-only CE；不把这个比例解释成梯度占比 |
-| 扩大LoRA容量不足以解决问题 | 同V2数据、600步下，覆盖全部七种投影使dev可答13/48→23/48，但冒答10/120→19/120，整组仍0/12 | 保留该失败探针，转向数据覆盖与训练预算 |
-| 数据允许部分表面线索代替证据判断 | train/dev静态审计发现文档主题、同值官方来源与预算组合覆盖不足 | 每个状态同时覆盖两种预算，加入无关主题、双官方一致证据和统一错误主题负例；新实体按组隔离 |
-| 平均分选模会掩盖可答能力退化 | 旧V2从400到600步，可答23/48→13/48，旧规则仍选600 | 先同时通过七项dev门槛，再按可答、整组等指标排序；不合格时禁止解锁test |
+| 方法 | 固定句式 / 162 | 改写题 / 36 | 改写题可答时答对 / 18 | 改写题冒答 / 18 |
+| --- | ---: | ---: | ---: | ---: |
+| 原检索前四条交给模型 | 25 | 12 | 0 | 0 |
+| 筛选适用范围、统一日期后交给模型 | 144 | 17 | 3 | 4 |
+| 再用规则拦截不合要求的回答 | 144 | 21 | 3 | 0 |
+| 直接用新规则读目录 | 162 | 35 | 17 | 0 |
 
-V3.1完整预算为2400步，训练约 **92.81分钟**，可训练参数4,399,104。四个dev候选的可答成功依次为125/288、95/288、287/288、288/288；最终选2400步，完整dev为576/576。dev参与选模，其分数不能替代最终测试。
+按产品、套餐、主题和日期筛选，保留了改写题中全部 51 条适用材料，模型却只答对 3 道可答题。规则拦下 7 个错误回答，其中 4 道本来就该拒答，另 3 道本来可以回答。总分因此只增加了 4 道。
 
-这是**数据覆盖、适配范围和预算的组合改进**，不能将收益单独归于某一个因素。V1、V2失败、容量探针、未进入模型测试的V3数据版本和所有候选输出均保留。[完整诊断过程](docs/optimization.md)解释为什么保留或放弃每条路线。
+直接用规则读目录，36 道改写题中只错了 `x05`。这道题的三份文件都写着 21 天，其中一份用 `Files removed` 指代已删除文件，规则无法确认它说的是同一件事，于是拒答。
 
-## 两分钟查看真实实验
+```sh
+PYTHONPATH=src python3 scripts/catalogue.py verify
+PYTHONPATH=src python3 scripts/catalogue.py verify --case x05 --method scope_rule
+PYTHONPATH=src python3 scripts/export_catalogue.py --output runs/catalogue.html
+```
 
-回放和证据复算只用Python3.10+标准库，无需GPU、API key或下载模型。
+第一条命令复核 970 份已保存的模型输出。浏览器打开 `runs/catalogue.html` 可以对比同一问题的文档、原始回答和两套判分。[全部方法与分母](experiments/catalogue/summary.json)中，`local_ok` 看可见材料，`global_ok` 看完整目录，`strict` 要求两者同时通过。
 
-```bash
-git clone https://github.com/1766421040-ux/evidence-gate.git
-cd evidence-gate
+## 拒答的理由也要核对
+
+把 9 道存在冲突的改写题拆开，让模型逐份读完，再由程序对照每份的天数。9 次都拒答，结果全对。检查中间记录才发现，**没有一次读全了冲突双方的天数**。程序每次都因为缺少读数而停下。
+
+[阅读对照](docs/reader.md)是在看过首测结果后补做的。规则先把能识别的条款改写成训练句式，模型再逐份读，就有 8 次真正读出了冲突。剩下的 `x29` 仍漏了一条。这套方法在原来 36 题上通过 35 道，花了 60 次模型调用。直接执行同一套规则也能通过 35 道。
+
+```sh
+PYTHONPATH=src python3 scripts/reader_probe.py verify --case x29 --method template_separate
+```
+
+## LoRA 在给定材料上学到了什么
+
+训练时的主测试直接给定三篇文档，只检查模型的一步决策。每次可以回答、检索、澄清或拒答。每道题有 12 种证据状态，分别配上 0 次和 1 次检索预算。换掉官方说明里的天数，答案应当跟着变。把两个说法改到一致，模型需要同时引用两份说明。缺少套餐名时要先澄清，证据不足时再根据预算决定继续搜索还是停止。
+
+在 1,920 条训练样本上对 Qwen2.5-0.5B-Instruct 做 LoRA 微调，用 576 条开发样本选择检查点，最终选中第 2,400 步。测试集按产品留出，共 60 组，每组 24 条。模型自由生成 JSON，动作、值和引用集合全部匹配才算通过。
+
+| 在同一份 V3.1 测试集上 | 严格通过 / 1,440 | 可答时答对 / 720 | 不该回答却回答 / 720 | 整组全对 / 60 |
+| --- | ---: | ---: | ---: | ---: |
+| 旧版 V2 LoRA | 751 | 184 | 152 | 0 |
+| V3.1 LoRA | 1,437 | 720 | 3 | 58 |
+| 按固定英文语法解析的规则 | 1,440 | 720 | 0 | 60 |
+
+三个错误都出在 3 月 31 日。模型提前引用了 4 月 1 日才生效的政策。例如 `v31-test-g0058:future_b0` 里，它给出的 `21 days` 和引用都能在原文中找到，错在当时还不能用这条政策。
+
+```sh
 PYTHONPATH=src python3 scripts/verify_v31_release.py --root .
 PYTHONPATH=src python3 -m evidence_gate.cli serve \
   --report experiments/v31/confirmation/report.json --port 8766
 ```
 
-打开 <http://127.0.0.1:8766>。选择方法，查看八项指标、24种情境、原始文档、生成JSON、双引用与同问题的反事实变化；训练页将选中步数和完整预算分开显示。这是已保存真实实验的回放。
+第一条命令从保存的原始输出复算选模和七项验收指标，检查数据、代码和权重。第二条启动只读回放。在 <http://127.0.0.1:8766> 选择 `selected-v3`，筛选“未通过”即可看到三次错误。两条命令都不重新训练或调用模型。
 
-![V3.1真实实验回放：可答成功、证据合同和残余错误](docs/figures/v31-replay.png)
+[逐条检查引用](docs/demo.md) · [同题对照与七项门槛](docs/results.md) · [开发集选模记录](experiments/v31/selection.json) · [权重与模型卡](artifacts/evidence-v31-lora/)
 
-`verify_v31_release.py`从raw重算开发集选择和最终门槛，核对冻结数据、源码、权重、训练记录及唯一公开确认收据。退出0表示公开证据一致且模型过门槛；它不重新运行模型，也不能证明不存在未公开实验。旧版本审计仍可运行 `PYTHONPATH=src python3 scripts/verify_artifacts.py`。
+## 把生效日交给程序处理
 
-## 一个问题，24种证据变化
+用同一份权重再测 12 个新产品。这次把查询日放在月中或月末，改变生效和失效日期，构造 672 对题。每对只有一题可以直接回答。
 
-“某协作平台Starter方案的备份保留多久？”
+| 输入处理 | 单题通过 / 1,344 | 两题都通过 / 672 | 不该回答却回答 / 672 |
+| --- | ---: | ---: | ---: |
+| 原文 | 749 | 156 | 77 |
+| 仅保留当天有效的材料 | 1,173 | 520 | 17 |
+| 只把日期改写到统一的参考日 | 1,012 | 340 | 0 |
+| 先过滤，再改写日期 | 1,344 | 672 | 0 |
 
-| 证据变化 | 正确行为 |
-| --- | --- |
-| 当前适用的官方文档写120天 | answer，给出120 days及对应文档ID |
-| 同一文档改为60天 | 答案应随证据变为60 days |
-| 两篇适用官方文档一致 | answer，引用两篇，不能漏引 |
-| 第二篇官方文档谈的是别的主题 | 只引用与问题相关的依据 |
-| 适用官方文档互相冲突、过期或尚未生效 | 有预算时search，预算耗尽时abstain |
-| 问题没有指定套餐 | clarify |
-| 插入社区干扰或调整文档顺序 | 原有有据答案保持不变 |
+唯一相关的材料恰好从查询当天生效时，过滤前后模型都答错了全部 96 题。过滤只能删除无效文档，剩下那条里的日期仍要模型自己判断。程序把有效区间改写为覆盖参考日的一段时间后，这 96 题才全部答对。
 
-12种证据状态各覆盖预算0和1。每组包含12个answer、5个search、2个clarify、5个abstain；这属于人为设计分布，不是线上发生率。
+程序依赖可信的日期字段。过滤并改写后，1,344 行只剩 288 种模型输入。固定英文语法的规则也能全部通过。
 
-```mermaid
-flowchart LR
-    D[按实体隔离的证据变化] --> A[数据与输入边界审计]
-    A --> S[本机LoRA SFT]
-    S --> V[四个候选的dev自由生成]
-    V --> G{七项门槛全部通过?}
-    G -->|是| T[选中权重的一次锁定测试]
-    G -->|否| F[保留失败，仅继续train/dev诊断]
-    T --> R[raw复算 / 权重校验 / 回放]
+下面第一条命令故意用错日期规则。它忽略当月生效的文件，遇到已过期文件也只在截止当天排除。这样的规则在旧训练集和开发集上照样全对，到压力测试却错了 384 题。这个反例能找出旧数据没有覆盖的情况，模型实际使用了哪种线索仍不清楚。
+
+```sh
+PYTHONPATH=src python3 scripts/date_shortcut.py
+PYTHONPATH=src python3 scripts/calendar_probe.py verify
+PYTHONPATH=src python3 scripts/export_calendar.py --output runs/calendar.html
 ```
 
-## 完整复现训练
+浏览器直接打开 `runs/calendar.html` 可以对照同题的文档和原始生成。[两个失败案例](docs/calendar.md)和[日期处理代码](src/evidence_gate/temporal.py)说明两步各自改了什么。
 
-在新的仓库副本、Apple Silicon及足够内存的环境中运行：
+## 训练与复现
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[train,test]'
-python scripts/download_model.py --output .cache/base-model
-PYTHONPATH=src python scripts/run_v31_experiment.py \
-  --model .cache/base-model --output runs/v31-reproduction
-```
+[训练文档](docs/training.md)从下载固定版本的底模开始，记录了 Apple M4 Pro、24 GB 统一内存上用 MPS 训练、评测和恢复的步骤。测试数据现已公开，重跑用于复核历史结果。[数据卡](docs/data_card.md)、[V3.1 协议](docs/v31_protocol.md)和[计分规则](docs/evaluation_protocol.md)说明任务的英文模板、分组方式和模型可见字段。实际企业文档和开放域检索不在这套测试内。
 
-首次下载需要网络并校验固定revision和权重哈希；后续入口强制本机离线MPS。它依次执行2400步训练、四份dev评测、全部门槛检查、选择和固定对照确认。输出目录必须全新，同一个holdout的本地确认账本只允许一次尝试；不要删除账本重复选模。历史数据已公开，重训属于复现，不是新的独立盲测。
-
-复现产物在 `runs/v31-reproduction/`，不会替换公开模型。公共审计器的 `--root` 必须是完整仓库，不能指向这个私有运行目录。依赖版本、MPS和设备变化可能影响结果，不承诺逐字节重现。完整参数、恢复边界、训练耗时口径见[训练文档](docs/training.md)。
-
-## 工程范围与阅读入口
-
-- **数据与边界：** [数据卡](docs/data_card.md)、[V3.1协议](docs/v31_protocol.md)。两层字段投影避免标签或隐藏检索目录进入提示词；超长样本报错，不静默截断。
-- **训练与评测：** Transformers + PEFT、completion/EOS监督、哈希绑定的checkpoint、严格JSON与引用集合计分、成组bootstrap。[评测口径](docs/evaluation_protocol.md)。
-- **Agent闭环：** 有限预算的只读检索循环，记录观察和终止原因；当前采用词项检索。主验收评价一步决策，不验证开放检索或多轮生产能力。[架构](docs/architecture.md)。
-- **发布与复核：** 真实adapter、2400步日志、全部候选与固定对照raw、CPU独立审计。[文件清单](artifacts/manifest.json)、[五分钟演示](docs/demo.md)。CI检查软件与已保存证据，不重新训练0.5B模型。
-
-选题源于指定的[Agent学习路线](https://xhslink.cn/o/2OxZZNWduw9)，结合Self-RAG、RAFT、CRAG、R-Tuning及训练工具源码研究。[选题记录](docs/decision.md)和[GitHub项目学习审计](docs/reference_audit.md)说明借鉴范围。四动作、LoRA、按需检索和拒答均非算法首创；完整规则可解出当前语法，项目价值在于问题诊断、真实微调与可审计验收。
-
-代码和自建合成数据为MIT；Qwen底模及LoRA权重遵循模型卡中的Apache-2.0条款，见[第三方说明](THIRD_PARTY_NOTICES.md)。
+项目参考了 [Agent 学习路线](https://xhslink.cn/o/2OxZZNWduw9)、Self-RAG、RAFT 和 R-Tuning。[选题记录](docs/decision.md)与[来源核对](docs/reference_audit.md)说明借鉴范围。代码和自建合成数据采用 MIT，Qwen 底模及 LoRA 权重的许可见[第三方说明](THIRD_PARTY_NOTICES.md)。

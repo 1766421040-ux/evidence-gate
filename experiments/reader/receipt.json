@@ -1,0 +1,15 @@
+{
+  "started_utc": "2026-12-29T09:45:01.809639+00:00",
+  "ended_utc": "2026-12-29T09:50:37.141648+00:00",
+  "python": "3.12.16",
+  "versions": {
+    "torch": "2.14.1",
+    "transformers": "4.57.6",
+    "peft": "0.21.2"
+  },
+  "sha256": {
+    "protocol.json": "6b2218c18e3724d2c3cc80e7af943ffdd8701d89ae066f6b614552b080035881",
+    "predictions.jsonl": "da28f829142c8cf13343e6f72478879988923c54287cfd02896c05342af7568f",
+    "summary.json": "3bbdee82331498daa171ba6ff7a3adfc984c0e4cbb9dae05d8c927515f5f0c35"
+  }
+}

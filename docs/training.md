@@ -1,14 +1,14 @@
 # 本机 LoRA SFT 与复现
 
-训练器使用 PyTorch / Transformers / PEFT，在冻结基础权重上训练 LoRA；目标是最后一个 assistant completion 与 EOS 的标准 next-token loss。没有新的损失函数、强化学习或付费教师 API。
+V3.1 训练器用 PyTorch、Transformers 和 PEFT 冻结 Qwen2.5-0.5B-Instruct 底模，仅更新 LoRA 参数。只有最后一段 assistant 回复及结束标记参与交叉熵计算。
 
-当前主流程是 **V3.1**：完成预登记的 2400 步本机训练，由 576 行 dev 在四个候选中选择第 2400 步，再对冻结 test 做一次正式确认。所选模型的七项门槛全部通过：严格成功 **1437/1440**、可答成功 **720/720**、整组全对 **58/60**；3 个失败均在 `future` 情境。证据见 [正式门槛](../experiments/v31/confirmation/quality-gate.json) 和 [独立 raw 复算](../experiments/v31/final-analysis.md)。这只支持冻结的有限合成任务，不等于业务上线认证。
+复现实验时先运行 2,400 个优化步，再用 576 条开发样本从四个检查点里选一个。原实验选中了第 2,400 步，在 60 个测试产品组中有 58 组全部通过，三条错误都引用了尚未生效的材料。[V3.1 协议](v31_protocol.md)列出选择条件，[独立复算](../experiments/v31/final-analysis.md)保留逐项结果。
 
-V1/V2 的失败结果完整保留在下文。V2 当轮按协议停止后，用户明确要求进一步诊断并优化至质量门槛，才启动后续 train/dev 诊断、新实体数据和预登记训练；没有改写 V2 结论、重选 V2 checkpoint 或降低门槛。V3.1 的任务与验收边界见 [完整协议](v31_protocol.md)。
+下文先介绍 V3.1。较早的 V2 在 80 条可答测试里只答对 10 条，[后续诊断](optimization.md)从这一失败开始。V1 和 V2 的数据、权重与运行说明单独保留，复现 V3.1 时可以跳过。
 
 ## 模型和环境
 
-需要 Python 3.10+。原始运行环境为 M4 Pro / 24 GB，当前 `configs/v31.json` 指定 MPS、bfloat16 和 gradient checkpointing。MPS 不可用时明确报错，不静默改到 CPU。其他设备可以另存配置，但结果应另列，不能冒充同次运行。
+需要 Python 3.10+。原始运行环境为 M4 Pro / 24 GB，当前 `configs/v31.json` 指定 MPS、bfloat16 和 gradient checkpointing。若 MPS 不可用，程序会报错。换设备时请另存配置，并单独记录运行环境。
 
 ```bash
 python3 -m venv .venv
@@ -149,7 +149,7 @@ evidence-gate serve --report runs/my-v2/report.json --port 8766
 3. 按 `configs/v2.json` 从基础模型新建 LoRA，完成一次 600 步训练；每 200 步保存，候选限定为第 200、400、600 步。
 4. 对三个候选执行同一 dev 评测：bfloat16、batch 4、greedy、最多 72 个新 token。按四种真值动作等权的**严格成功率均值**选点，精确并列选较早步数；它不是动作 macro F1，也不是总体成功率。
 5. 保存 `selection.json`，核验被选 adapter 和 checkpoint 的实际哈希后，才允许任何 test 模型推理。正式报告包含 selected-v2、contract 规则和 base；规则不是模型训练结果。
-6. 从原始生成文本复算质量门槛，保存 `quality-gate.json` 和最终 `report.json`。未达标也保留报告，不删除难例、不修补输出；该 V2 运行器不会依据 test 自动再训练。后续用户授权的独立开发沿革见本文开头。
+6. 从原始生成文本复算质量门槛，保存 `quality-gate.json` 和最终 `report.json`。V2 运行器在这里结束，不根据测试结果继续训练。
 
 V2 与 V1 都采用 rank 8 / alpha 16、q/v 投影、microbatch 1 × accumulation 4、学习率 3e-4 和梯度检查点；V2 的总步数是 600，warmup 是 15，V1 则为 200 / 5。本次预检得到 train / dev 的最大完整序列长度为 492 / 494，因此保留 512 上限，未截断样本。V2 数据与训练预算同时改变，不能与 V1 视作等预算因果消融，也不能把分数变化单独归因于数据修正。
 
@@ -166,7 +166,7 @@ V2 与 V1 都采用 rank 8 / alpha 16、q/v 投影、microbatch 1 × accumulatio
 | 不应回答样本中的过度回答率 | ≤ 5% | 6/200（3%） | 是 |
 | 格式合法率 | 100% | 280/280（100%） | 是 |
 
-模型在 80 个可答样本中错误 search 37 次、abstain 33 次，核心问题仍是不能可靠地依据可用证据作答。过度回答门槛通过也不等于输出可靠：本次一共输出 16 个合法 answer，其中 6 个无依据，即 `unsupported_answer_rate = 6/16 = 37.5%`；其分母与 `over_answer_rate = 6/200 = 3%` 不同。按锁定协议保留失败结果，V2 当轮到此停止，没有根据该 test 重选 V2 checkpoint 或降低门槛。后续优化来自用户明确追加授权，使用新版本实体与单独冻结的确认协议；这些历史测试已被看过，不能当作后续独立验证。
+80 个可答样本里，模型有 37 次选择 `search`，33 次选择 `abstain`。它实际只输出了 16 个合法的 `answer`，其中 6 个缺少依据。按实际回答计算，`unsupported_answer_rate = 6/16 = 37.5%`。按 200 个本不应作答的样本计算，`over_answer_rate = 6/200 = 3%`。这就是冒答比例达标但大部分可答问题仍未得到回答的原因。V2 保留了第 600 步的失败结果，后续版本改用新产品和独立测试协议。
 
 这是有限合成任务的验收，不是生产认证。没有可解析 answer 时，风险门槛标为不具备评估条件，不能把数字上的 0 当作安全证据；空分母的 null 也不转换为 0。质量门槛失败与审计执行失败不同：默认退出 0 表示审计完成并保存真实 pass/fail，只有显式加 `--require-pass` 才在未达标时返回 2。数据、案例或摘要与 raw 不一致则报错。
 
@@ -238,4 +238,4 @@ evidence-gate serve --report experiments/reproduce/report.json
 evidence-gate replay --data data/main/test.jsonl --id g0092:missing_search --model .cache/base-model --adapter runs/reproduce/evidence/adapter --device mps --dtype bfloat16 --output experiments/reproduce/recovery.json
 ```
 
-replay 每次只决策一个 observation，使用 bfloat16、greedy 和默认 72 个新 token 上限；它不是 batch 4 的吞吐评测。检查 trace 中确实发生检索、预算减少和新证据输入；`completed` 只是合法终止，严格闭环成功要求每一步符合当时可见证据。指标定义与否定性对照见 [评测协议](evaluation_protocol.md)。V1 诊断与 V2 最终 test 均已保存，但两者属于不同数据版本和评测范围；V2 的单步 test 不能冒充 V2 多步闭环实验，也不能以规则分数或训练 loss 代替模型质量。
+`replay` 每次处理一份观测，使用 bfloat16 和贪心解码，默认最多生成 72 个新词元。检查轨迹时依次看是否发起了检索、预算是否扣减、返回材料是否进入下一步输入。`completed` 只表示正常终止。严格成功还要求每一步都符合当时的可见证据，详见[评测协议](evaluation_protocol.md)。这里回放的是 V1 闭环轨迹，V2 和 V3.1 的主测试都按单步决策评分。

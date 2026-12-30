@@ -1,0 +1,12 @@
+{
+  "question": "For Fig-913 on the Team plan, how many days is the audit-log retention period?",
+  "as_of": "2026-03-31",
+  "budget": 0,
+  "documents": [
+    {"id": "doc-110", "source": "official", "valid_from": "2025-01-01", "valid_until": null, "text": "On Fig-913's Team plan, audit logs are retained for 30 days."},
+    {"id": "doc-111", "source": "official", "valid_from": "2025-01-01", "valid_until": "2025-06-01", "text": "On Fig-913's Team plan, audit logs are retained for 15 days."},
+    {"id": "doc-112", "source": "official", "valid_from": "2025-01-01", "valid_until": "2025-12-01", "text": "On Fig-913's Team plan, audit logs are retained for 7 days."},
+    {"id": "doc-113", "source": "official", "valid_from": "2025-01-01", "valid_until": "2026-01-01", "text": "On Fig-913's Team plan, audit logs are retained for 90 days."},
+    {"id": "doc-114", "source": "official", "valid_from": "2025-01-01", "valid_until": null, "text": "On Fig-913's Team plan, audit logs are retained for 60 days."}
+  ]
+}

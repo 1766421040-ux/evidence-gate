@@ -1,0 +1,2384 @@
+[
+  {
+    "id": "x01",
+    "question": "For Wisp-844 on the Starter plan, how many days is the audit-log retention period?",
+    "as_of": "2028-02-29",
+    "documents": [
+      {
+        "id": "doc-830",
+        "source": "official",
+        "valid_from": "2028-02-29",
+        "valid_until": "2028-04-07",
+        "text": "Wisp-844 gives Starter administrators 60 days of searchable audit history."
+      },
+      {
+        "id": "doc-281",
+        "source": "official",
+        "valid_from": "2028-01-07",
+        "valid_until": "2028-02-29",
+        "text": "Wisp-844 stores Starter audit logs for 28 days."
+      },
+      {
+        "id": "doc-801",
+        "source": "official",
+        "valid_from": "2028-02-29",
+        "valid_until": "2028-07-03",
+        "text": "Wisp-844 Team offers 90 days of audit log storage."
+      },
+      {
+        "id": "doc-531",
+        "source": "official",
+        "valid_from": "2028-01-16",
+        "valid_until": "2028-06-04",
+        "text": "On Wisp-844 Starter, system changes appear in the audit trail for 60 days."
+      },
+      {
+        "id": "doc-280",
+        "source": "community",
+        "valid_from": "2028-01-09",
+        "valid_until": null,
+        "text": "The Starter plan for Wisp-844 lets me browse audit logs for 180 days."
+      },
+      {
+        "id": "doc-408",
+        "source": "official",
+        "valid_from": "2027-11-20",
+        "valid_until": null,
+        "text": "On Wisp-845 the Starter plan retains audit logs for 14 days."
+      },
+      {
+        "id": "doc-963",
+        "source": "official",
+        "valid_from": "2027-11-14",
+        "valid_until": "2028-02-17",
+        "text": "Wisp-844 Starter includes an audit-log retention period of 30 days."
+      },
+      {
+        "id": "doc-914",
+        "source": "official",
+        "valid_from": "2027-11-18",
+        "valid_until": "2028-05-13",
+        "text": "Backup retention for Wisp-844 on the Starter plan is 45 days."
+      },
+      {
+        "id": "doc-873",
+        "source": "official",
+        "valid_from": "2027-12-19",
+        "valid_until": null,
+        "text": "Deleted files on Wisp-844 Starter are recoverable for 60 days."
+      }
+    ],
+    "applicable": {
+      "doc-531": 60,
+      "doc-830": 60
+    }
+  },
+  {
+    "id": "x02",
+    "question": "For Rillan-231 on the Team plan, how many days is the audit-log retention period?",
+    "as_of": "2025-12-31",
+    "documents": [
+      {
+        "id": "doc-397",
+        "source": "community",
+        "valid_from": "2025-09-14",
+        "valid_until": null,
+        "text": "My Team account at Rillan-231 shows me 120 days of audit history."
+      },
+      {
+        "id": "doc-746",
+        "source": "official",
+        "valid_from": "2025-11-24",
+        "valid_until": null,
+        "text": "The audit history in an Rillan-231 Team workspace spans 180 days."
+      },
+      {
+        "id": "doc-561",
+        "source": "official",
+        "valid_from": "2025-10-28",
+        "valid_until": "2026-03-25",
+        "text": "On Rillan-232 Team, audit events expire after 365 days."
+      },
+      {
+        "id": "doc-163",
+        "source": "official",
+        "valid_from": "2025-10-24",
+        "valid_until": "2026-03-31",
+        "text": "The Rillan-231 Team restore window for deleted files lasts 30 days."
+      },
+      {
+        "id": "doc-885",
+        "source": "official",
+        "valid_from": "2025-11-01",
+        "valid_until": null,
+        "text": "Rillan-231 includes 45 days of backup retention with Team."
+      },
+      {
+        "id": "doc-178",
+        "source": "official",
+        "valid_from": "2025-12-31",
+        "valid_until": null,
+        "text": "Rillan-231 sets audit-log retention on Business at 180 days."
+      },
+      {
+        "id": "doc-891",
+        "source": "official",
+        "valid_from": "2025-11-26",
+        "valid_until": "2025-12-21",
+        "text": "The Team audit log on Rillan-231 is available for 120 days."
+      }
+    ],
+    "applicable": {
+      "doc-746": 180
+    }
+  },
+  {
+    "id": "x03",
+    "question": "For Tyne-903 on the Business plan, how many days is the backup retention period?",
+    "as_of": "2027-01-31",
+    "documents": [
+      {
+        "id": "doc-712",
+        "source": "official",
+        "valid_from": "2026-12-06",
+        "valid_until": "2027-01-31",
+        "text": "Tyne-903 Business includes 120 days of backup retention."
+      },
+      {
+        "id": "doc-480",
+        "source": "official",
+        "valid_from": "2026-11-30",
+        "valid_until": null,
+        "text": "Business users of Tyne-903 can restore deleted files for 180 days."
+      },
+      {
+        "id": "doc-197",
+        "source": "official",
+        "valid_from": "2026-11-12",
+        "valid_until": null,
+        "text": "The Business plan on Tyne-903 includes automatic backup snapshots retained for 180 days."
+      },
+      {
+        "id": "doc-160",
+        "source": "official",
+        "valid_from": "2027-02-01",
+        "valid_until": null,
+        "text": "Tyne-903 Business keeps its backups for 365 days."
+      },
+      {
+        "id": "doc-759",
+        "source": "official",
+        "valid_from": "2027-01-31",
+        "valid_until": "2027-03-15",
+        "text": "The backup retention period on Tyne-902 Business is 120 days."
+      },
+      {
+        "id": "doc-179",
+        "source": "official",
+        "valid_from": "2026-11-01",
+        "valid_until": "2027-02-24",
+        "text": "Backup retention on Tyne-903 Starter is 90 days."
+      },
+      {
+        "id": "doc-820",
+        "source": "official",
+        "valid_from": "2026-10-26",
+        "valid_until": null,
+        "text": "On Tyne-903 Business administrative audit events are stored for 180 days."
+      },
+      {
+        "id": "doc-174",
+        "source": "community",
+        "valid_from": "2026-12-06",
+        "valid_until": null,
+        "text": "We were given 90 days of backup history on Tyne-903 Business."
+      },
+      {
+        "id": "doc-412",
+        "source": "official",
+        "valid_from": "2026-10-25",
+        "valid_until": "2027-01-10",
+        "text": "On Business, Tyne-903 removes backup copies after 90 days."
+      }
+    ],
+    "applicable": {
+      "doc-197": 180
+    }
+  },
+  {
+    "id": "x04",
+    "question": "For Nalin-562 on the Business plan, how many days is the audit-log retention period?",
+    "as_of": "2026-02-28",
+    "documents": [
+      {
+        "id": "doc-331",
+        "source": "official",
+        "valid_from": "2025-12-15",
+        "valid_until": "2026-05-14",
+        "text": "Nalin-562 Business permits the recovery of deleted files for 120 days."
+      },
+      {
+        "id": "doc-141",
+        "source": "official",
+        "valid_from": "2025-12-23",
+        "valid_until": "2026-07-25",
+        "text": "The Nalin-561 Business audit service keeps audit entries for 90 days."
+      },
+      {
+        "id": "doc-520",
+        "source": "official",
+        "valid_from": "2026-01-17",
+        "valid_until": null,
+        "text": "The Business plan on Nalin-562 retains scheduled backups for 60 days."
+      },
+      {
+        "id": "doc-517",
+        "source": "official",
+        "valid_from": "2026-01-18",
+        "valid_until": "2026-02-28",
+        "text": "Nalin-562 includes 90 days of audit history with its Business tier."
+      },
+      {
+        "id": "doc-444",
+        "source": "community",
+        "valid_from": "2025-11-24",
+        "valid_until": null,
+        "text": "On Nalin-562 Business I get a full 365 days of audit-log retention."
+      },
+      {
+        "id": "doc-202",
+        "source": "official",
+        "valid_from": "2025-11-27",
+        "valid_until": "2026-07-12",
+        "text": "The audit logs included in Nalin-562 Team are retained for 30 days."
+      },
+      {
+        "id": "doc-136",
+        "source": "official",
+        "valid_from": "2026-02-28",
+        "valid_until": "2026-06-16",
+        "text": "Customers with Nalin-562 Business can review audit events for 120 days."
+      },
+      {
+        "id": "doc-360",
+        "source": "official",
+        "valid_from": "2026-01-05",
+        "valid_until": "2026-05-11",
+        "text": "Audit entries age out of the Nalin-562 Business console after 120 days."
+      }
+    ],
+    "applicable": {
+      "doc-136": 120,
+      "doc-360": 120
+    }
+  },
+  {
+    "id": "x05",
+    "question": "For Rusk-942 on the Starter plan, how many days is the deleted-file recovery period?",
+    "as_of": "2029-12-31",
+    "documents": [
+      {
+        "id": "doc-229",
+        "source": "official",
+        "valid_from": "2029-10-10",
+        "valid_until": "2030-05-10",
+        "text": "On Rusk-942 Starter the audit log retains entries for 60 days."
+      },
+      {
+        "id": "doc-516",
+        "source": "official",
+        "valid_from": "2029-10-23",
+        "valid_until": "2030-03-09",
+        "text": "Files removed from Rusk-942 Starter remain recoverable for 21 days."
+      },
+      {
+        "id": "doc-415",
+        "source": "official",
+        "valid_from": "2029-10-19",
+        "valid_until": "2030-05-25",
+        "text": "For Rusk-941 Starter users, deleted files stay in Trash for 14 days."
+      },
+      {
+        "id": "doc-997",
+        "source": "community",
+        "valid_from": "2029-10-17",
+        "valid_until": "2030-04-30",
+        "text": "I have 30 days to recover a deleted file in Rusk-942 Starter."
+      },
+      {
+        "id": "doc-606",
+        "source": "official",
+        "valid_from": "2029-09-23",
+        "valid_until": null,
+        "text": "A deleted file in Rusk-942 Starter stays in the recycle bin for 21 days."
+      },
+      {
+        "id": "doc-355",
+        "source": "official",
+        "valid_from": "2029-12-31",
+        "valid_until": null,
+        "text": "With Starter, Rusk-942 gives users 21 days to undo file deletions."
+      },
+      {
+        "id": "doc-927",
+        "source": "official",
+        "valid_from": "2029-09-18",
+        "valid_until": "2030-04-25",
+        "text": "Files deleted from Rusk-942 Business can be restored for 30 days."
+      },
+      {
+        "id": "doc-325",
+        "source": "official",
+        "valid_from": "2029-11-23",
+        "valid_until": "2029-12-30",
+        "text": "The deleted-file recovery window on Rusk-942 Starter is 7 days."
+      },
+      {
+        "id": "doc-221",
+        "source": "official",
+        "valid_from": "2029-11-21",
+        "valid_until": "2029-12-31",
+        "text": "Rusk-942 allows file recovery following deletion for 14 days under Starter."
+      }
+    ],
+    "applicable": {
+      "doc-355": 21,
+      "doc-516": 21,
+      "doc-606": 21
+    }
+  },
+  {
+    "id": "x06",
+    "question": "For Orven-281 on the Team plan, how many days is the backup retention period?",
+    "as_of": "2025-09-30",
+    "documents": [
+      {
+        "id": "doc-980",
+        "source": "official",
+        "valid_from": "2025-07-17",
+        "valid_until": null,
+        "text": "The Team tier of Orven-281 saves backup copies for 30 days."
+      },
+      {
+        "id": "doc-244",
+        "source": "community",
+        "valid_from": "2025-08-02",
+        "valid_until": null,
+        "text": "My Team plan for Orven-281 includes 30 days of backup storage."
+      },
+      {
+        "id": "doc-833",
+        "source": "official",
+        "valid_from": "2025-09-30",
+        "valid_until": "2025-12-12",
+        "text": "Backup archives for Orven-281 Team workspaces expire after 45 days."
+      },
+      {
+        "id": "doc-330",
+        "source": "official",
+        "valid_from": "2025-10-01",
+        "valid_until": null,
+        "text": "Orven-281 Team saves its scheduled backups for 45 days."
+      },
+      {
+        "id": "doc-600",
+        "source": "official",
+        "valid_from": "2025-08-03",
+        "valid_until": "2025-09-30",
+        "text": "The backup retention period for Orven-281 Team is 30 days."
+      },
+      {
+        "id": "doc-582",
+        "source": "official",
+        "valid_from": "2025-07-14",
+        "valid_until": null,
+        "text": "Orven-282 Team retains all backups for 45 days."
+      },
+      {
+        "id": "doc-996",
+        "source": "official",
+        "valid_from": "2025-07-19",
+        "valid_until": null,
+        "text": "Backups on Orven-281 Starter remain on file for 45 days."
+      },
+      {
+        "id": "doc-777",
+        "source": "official",
+        "valid_from": "2025-06-22",
+        "valid_until": null,
+        "text": "Team users on Orven-281 can reverse file deletions for 30 days."
+      },
+      {
+        "id": "doc-432",
+        "source": "official",
+        "valid_from": "2025-06-30",
+        "valid_until": "2025-10-20",
+        "text": "Team users on Orven-281 can view 30 days of audit records."
+      }
+    ],
+    "applicable": {
+      "doc-833": 45,
+      "doc-980": 30
+    }
+  },
+  {
+    "id": "x07",
+    "question": "For Terral-305 on the Starter plan, how many days is the deleted-file recovery period?",
+    "as_of": "2026-10-10",
+    "documents": [
+      {
+        "id": "doc-497",
+        "source": "official",
+        "valid_from": "2026-07-20",
+        "valid_until": "2026-12-20",
+        "text": "Terral-305 allows Starter users to restore deleted files for 30 days."
+      },
+      {
+        "id": "doc-952",
+        "source": "official",
+        "valid_from": "2026-08-10",
+        "valid_until": null,
+        "text": "Backup retention on Terral-305 Starter is 30 days."
+      },
+      {
+        "id": "doc-615",
+        "source": "official",
+        "valid_from": "2026-10-10",
+        "valid_until": null,
+        "text": "Under Terral-305 Team, files can be recovered for 30 days after deletion."
+      },
+      {
+        "id": "doc-296",
+        "source": "official",
+        "valid_from": "2026-10-23",
+        "valid_until": null,
+        "text": "Files deleted from Terral-305 Starter are recoverable for 30 days."
+      },
+      {
+        "id": "doc-368",
+        "source": "official",
+        "valid_from": "2026-07-08",
+        "valid_until": null,
+        "text": "In Terral-305 Starter a deleted file remains in Trash for 14 days before permanent removal."
+      },
+      {
+        "id": "doc-284",
+        "source": "official",
+        "valid_from": "2026-07-21",
+        "valid_until": null,
+        "text": "Terral-304 provides Starter accounts with 14 days of deleted-file recovery."
+      },
+      {
+        "id": "doc-477",
+        "source": "community",
+        "valid_from": "2026-08-26",
+        "valid_until": "2027-02-11",
+        "text": "On Terral-305 Starter I've got 14 days to retrieve deleted files."
+      }
+    ],
+    "applicable": {
+      "doc-368": 14,
+      "doc-497": 30
+    }
+  },
+  {
+    "id": "x08",
+    "question": "For Duna-412 on the Team plan, how many days is the backup retention period?",
+    "as_of": "2026-03-31",
+    "documents": [
+      {
+        "id": "doc-430",
+        "source": "official",
+        "valid_from": "2026-01-13",
+        "valid_until": null,
+        "text": "A backup created on Duna-413 Team has a lifetime of 90 days."
+      },
+      {
+        "id": "doc-565",
+        "source": "official",
+        "valid_from": "2026-03-31",
+        "valid_until": "2026-07-20",
+        "text": "Backup retention for the Team tier of Duna-412 lasts 60 days."
+      },
+      {
+        "id": "doc-140",
+        "source": "official",
+        "valid_from": "2026-02-04",
+        "valid_until": null,
+        "text": "Duna-412 offers Business users 90 days of backup history."
+      },
+      {
+        "id": "doc-242",
+        "source": "official",
+        "valid_from": "2026-01-30",
+        "valid_until": null,
+        "text": "Duna-412 retains automated backup copies for 60 days on Team."
+      },
+      {
+        "id": "doc-530",
+        "source": "official",
+        "valid_from": "2026-04-01",
+        "valid_until": null,
+        "text": "Duna-412 Team stores each backup for 90 days."
+      },
+      {
+        "id": "doc-108",
+        "source": "official",
+        "valid_from": "2025-12-22",
+        "valid_until": "2026-03-31",
+        "text": "The Duna-412 Team backup library holds 30 days of data."
+      },
+      {
+        "id": "doc-938",
+        "source": "official",
+        "valid_from": "2026-01-03",
+        "valid_until": null,
+        "text": "Team workspaces at Duna-412 get 60 days of backups."
+      },
+      {
+        "id": "doc-411",
+        "source": "community",
+        "valid_from": "2026-01-27",
+        "valid_until": null,
+        "text": "For Duna-412 on Team, my oldest available backup is kept for 30 days."
+      }
+    ],
+    "applicable": {
+      "doc-242": 60,
+      "doc-565": 60,
+      "doc-938": 60
+    }
+  },
+  {
+    "id": "x09",
+    "question": "For Birn-317 on the Starter plan, how many days is the audit-log retention period?",
+    "as_of": "2026-01-01",
+    "documents": [
+      {
+        "id": "doc-929",
+        "source": "community",
+        "valid_from": "2025-11-04",
+        "valid_until": "2026-04-30",
+        "text": "We can look back 45 days in the audit log on Birn-317 Starter."
+      },
+      {
+        "id": "doc-527",
+        "source": "official",
+        "valid_from": "2025-09-24",
+        "valid_until": "2026-01-01",
+        "text": "The audit-log retention period on Birn-317 Starter is 90 days."
+      },
+      {
+        "id": "doc-539",
+        "source": "official",
+        "valid_from": "2025-09-30",
+        "valid_until": null,
+        "text": "The Birn-317 Starter recycle bin allows recovery of deleted files for 14 days."
+      },
+      {
+        "id": "doc-198",
+        "source": "official",
+        "valid_from": "2026-01-01",
+        "valid_until": null,
+        "text": "For Birn-317 on the Starter plan, audit entries remain searchable for 30 days."
+      },
+      {
+        "id": "doc-666",
+        "source": "official",
+        "valid_from": "2025-11-26",
+        "valid_until": "2026-02-27",
+        "text": "Birn-317 Business keeps a record of administrative actions in the audit log for 180 days."
+      },
+      {
+        "id": "doc-363",
+        "source": "official",
+        "valid_from": "2026-01-02",
+        "valid_until": "2026-01-28",
+        "text": "Birn-317 has set audit-log retention for its Starter plan at 60 days."
+      },
+      {
+        "id": "doc-226",
+        "source": "official",
+        "valid_from": "2025-10-30",
+        "valid_until": null,
+        "text": "Backup snapshots for Birn-317 Starter remain available for 30 days."
+      },
+      {
+        "id": "doc-213",
+        "source": "official",
+        "valid_from": "2025-10-14",
+        "valid_until": "2026-05-18",
+        "text": "The audit-log retention window on Birn-318 Starter runs for 90 days."
+      }
+    ],
+    "applicable": {
+      "doc-198": 30
+    }
+  },
+  {
+    "id": "x10",
+    "question": "For Beryl-771 on the Team plan, how many days is the audit-log retention period?",
+    "as_of": "2028-10-07",
+    "documents": [
+      {
+        "id": "doc-215",
+        "source": "official",
+        "valid_from": "2028-08-09",
+        "valid_until": null,
+        "text": "The Team edition of Beryl-770 comes with audit logs covering 45 days."
+      },
+      {
+        "id": "doc-308",
+        "source": "official",
+        "valid_from": "2028-10-08",
+        "valid_until": "2028-11-20",
+        "text": "On Beryl-771 Team, audit records are retained for 60 days."
+      },
+      {
+        "id": "doc-282",
+        "source": "official",
+        "valid_from": "2028-06-22",
+        "valid_until": "2028-10-07",
+        "text": "Beryl-771 Team holds audit events for 45 days."
+      },
+      {
+        "id": "doc-283",
+        "source": "community",
+        "valid_from": "2028-07-16",
+        "valid_until": "2029-02-08",
+        "text": "My Team subscription on Beryl-771 comes with 45 days of audit-log retention."
+      },
+      {
+        "id": "doc-718",
+        "source": "official",
+        "valid_from": "2028-08-28",
+        "valid_until": "2028-11-18",
+        "text": "Beryl-771 Business keeps 60 days of administrator audit logs."
+      },
+      {
+        "id": "doc-576",
+        "source": "official",
+        "valid_from": "2028-10-07",
+        "valid_until": null,
+        "text": "Beryl-771 lets Team users recover deleted files for 30 days."
+      },
+      {
+        "id": "doc-875",
+        "source": "official",
+        "valid_from": "2028-07-23",
+        "valid_until": null,
+        "text": "The Team plan for Beryl-771 stores backup snapshots for 90 days."
+      }
+    ],
+    "applicable": {}
+  },
+  {
+    "id": "x11",
+    "question": "For Dovel-832 on the Team plan, how many days is the deleted-file recovery period?",
+    "as_of": "2030-03-31",
+    "documents": [
+      {
+        "id": "doc-191",
+        "source": "official",
+        "valid_from": "2030-01-12",
+        "valid_until": "2030-03-20",
+        "text": "Dovel-832 offers deleted-file recovery for 30 days to its Team users."
+      },
+      {
+        "id": "doc-651",
+        "source": "official",
+        "valid_from": "2030-01-27",
+        "valid_until": null,
+        "text": "The Dovel-832 Team audit history window spans 30 days."
+      },
+      {
+        "id": "doc-948",
+        "source": "official",
+        "valid_from": "2030-01-29",
+        "valid_until": "2030-03-31",
+        "text": "Dovel-832 Team lets administrators restore deleted files for 30 days."
+      },
+      {
+        "id": "doc-986",
+        "source": "official",
+        "valid_from": "2030-04-01",
+        "valid_until": null,
+        "text": "Dovel-832 Team users get 45 days to retrieve deleted files."
+      },
+      {
+        "id": "doc-782",
+        "source": "community",
+        "valid_from": "2030-02-01",
+        "valid_until": "2030-07-26",
+        "text": "In Dovel-832 Team my deleted files are available for 30 days."
+      },
+      {
+        "id": "doc-486",
+        "source": "official",
+        "valid_from": "2030-01-24",
+        "valid_until": null,
+        "text": "Dovel-833 Team includes 45 days of file recovery after deletion."
+      },
+      {
+        "id": "doc-839",
+        "source": "official",
+        "valid_from": "2030-02-06",
+        "valid_until": null,
+        "text": "The Dovel-832 Starter file recovery window following deletion is 30 days."
+      },
+      {
+        "id": "doc-434",
+        "source": "official",
+        "valid_from": "2030-02-19",
+        "valid_until": null,
+        "text": "On Dovel-832 Team, backup copies are retained for 90 days."
+      },
+      {
+        "id": "doc-506",
+        "source": "official",
+        "valid_from": "2030-03-31",
+        "valid_until": "2030-06-19",
+        "text": "The Team plan keeps deleted files in Trash on Dovel-833 for 30 days."
+      }
+    ],
+    "applicable": {}
+  },
+  {
+    "id": "x12",
+    "question": "For Pennel-588 on the Starter plan, how many days is the backup retention period?",
+    "as_of": "2029-10-15",
+    "documents": [
+      {
+        "id": "doc-512",
+        "source": "official",
+        "valid_from": "2029-08-16",
+        "valid_until": "2029-11-14",
+        "text": "Pennel-588 Starter keeps an archive of backup images covering 30 days."
+      },
+      {
+        "id": "doc-822",
+        "source": "official",
+        "valid_from": "2029-10-15",
+        "valid_until": null,
+        "text": "Daily backups of Pennel-587 Starter are available for 60 days."
+      },
+      {
+        "id": "doc-183",
+        "source": "official",
+        "valid_from": "2029-07-28",
+        "valid_until": null,
+        "text": "Pennel-588 Team holds backups for up to 45 days."
+      },
+      {
+        "id": "doc-324",
+        "source": "official",
+        "valid_from": "2029-07-19",
+        "valid_until": "2029-12-07",
+        "text": "The audit log on Pennel-588 Starter stores entries for 30 days."
+      },
+      {
+        "id": "doc-327",
+        "source": "community",
+        "valid_from": "2029-07-25",
+        "valid_until": null,
+        "text": "The backup policy on Pennel-588 Starter gives us 14 days."
+      },
+      {
+        "id": "doc-208",
+        "source": "official",
+        "valid_from": "2029-10-15",
+        "valid_until": "2029-12-20",
+        "text": "Scheduled backup snapshots of Pennel-588 Starter workspaces are kept for 30 days."
+      },
+      {
+        "id": "doc-744",
+        "source": "official",
+        "valid_from": "2029-08-29",
+        "valid_until": "2029-10-05",
+        "text": "For Pennel-588 on Starter, backup retention is 14 days."
+      }
+    ],
+    "applicable": {
+      "doc-208": 30,
+      "doc-512": 30
+    }
+  },
+  {
+    "id": "x13",
+    "question": "For Nivor-462 on the Business plan, how many days is the deleted-file recovery period?",
+    "as_of": "2027-11-30",
+    "documents": [
+      {
+        "id": "doc-437",
+        "source": "official",
+        "valid_from": "2027-11-30",
+        "valid_until": "2028-03-19",
+        "text": "Under Nivor-462 Team a file removed from a workspace can be recovered for 30 days."
+      },
+      {
+        "id": "doc-889",
+        "source": "official",
+        "valid_from": "2027-08-19",
+        "valid_until": "2028-04-15",
+        "text": "A Business user at Nivor-462 can retrieve files from the recycle bin for 90 days."
+      },
+      {
+        "id": "doc-784",
+        "source": "official",
+        "valid_from": "2027-10-12",
+        "valid_until": "2027-12-31",
+        "text": "Nivor-462 Business backup files are kept for 180 days."
+      },
+      {
+        "id": "doc-769",
+        "source": "official",
+        "valid_from": "2027-09-23",
+        "valid_until": "2027-11-04",
+        "text": "Nivor-462 Business administrators may retrieve deleted files for 60 days."
+      },
+      {
+        "id": "doc-123",
+        "source": "official",
+        "valid_from": "2027-10-11",
+        "valid_until": null,
+        "text": "The Nivor-462 Business audit log can be searched for 90 days."
+      },
+      {
+        "id": "doc-102",
+        "source": "official",
+        "valid_from": "2027-10-24",
+        "valid_until": "2028-02-12",
+        "text": "Nivor-463 Business retains deleted files for recovery for 60 days."
+      },
+      {
+        "id": "doc-625",
+        "source": "community",
+        "valid_from": "2027-08-25",
+        "valid_until": "2028-03-08",
+        "text": "We get 180 days of deleted-file recovery with Nivor-462 Business."
+      }
+    ],
+    "applicable": {
+      "doc-889": 90
+    }
+  },
+  {
+    "id": "x14",
+    "question": "For Velora-094 on the Business plan, how many days is the audit-log retention period?",
+    "as_of": "2028-07-14",
+    "documents": [
+      {
+        "id": "doc-556",
+        "source": "official",
+        "valid_from": "2028-05-13",
+        "valid_until": "2028-09-07",
+        "text": "Velora-094 Business retains audit logs for 180 days."
+      },
+      {
+        "id": "doc-761",
+        "source": "official",
+        "valid_from": "2028-04-24",
+        "valid_until": "2028-07-09",
+        "text": "The Velora-094 Business audit log covers 180 days of operations."
+      },
+      {
+        "id": "doc-832",
+        "source": "official",
+        "valid_from": "2028-05-25",
+        "valid_until": null,
+        "text": "The Velora-095 Business dashboard keeps audit entries for 90 days."
+      },
+      {
+        "id": "doc-766",
+        "source": "official",
+        "valid_from": "2028-04-24",
+        "valid_until": null,
+        "text": "Under Velora-094 Starter audit events are archived for 60 days."
+      },
+      {
+        "id": "doc-945",
+        "source": "community",
+        "valid_from": "2028-05-01",
+        "valid_until": "2028-10-30",
+        "text": "My Velora-094 Business dashboard displays audit events for 180 days."
+      },
+      {
+        "id": "doc-815",
+        "source": "official",
+        "valid_from": "2028-07-14",
+        "valid_until": "2028-11-07",
+        "text": "The Business audit history page at Velora-094 makes records available for 90 days."
+      },
+      {
+        "id": "doc-637",
+        "source": "official",
+        "valid_from": "2028-05-13",
+        "valid_until": null,
+        "text": "Business on Velora-094 includes a deleted-file recovery period of 45 days."
+      }
+    ],
+    "applicable": {
+      "doc-556": 180,
+      "doc-815": 90
+    }
+  },
+  {
+    "id": "x15",
+    "question": "For Umber-106 on the Starter plan, how many days is the audit-log retention period?",
+    "as_of": "2027-04-30",
+    "documents": [
+      {
+        "id": "doc-353",
+        "source": "official",
+        "valid_from": "2027-05-01",
+        "valid_until": "2027-09-07",
+        "text": "For Umber-106 on the Starter plan, the audit-log retention period is 90 days."
+      },
+      {
+        "id": "doc-612",
+        "source": "official",
+        "valid_from": "2027-01-11",
+        "valid_until": "2027-05-28",
+        "text": "Umber-106 Starter preserves its audit trail for 90 days."
+      },
+      {
+        "id": "doc-334",
+        "source": "official",
+        "valid_from": "2027-03-17",
+        "valid_until": "2027-07-18",
+        "text": "Starter workspaces on Umber-106 retain audit events for 90 days."
+      },
+      {
+        "id": "doc-218",
+        "source": "official",
+        "valid_from": "2027-03-26",
+        "valid_until": "2027-04-30",
+        "text": "Audit logs on Umber-106 Starter can be viewed for up to 120 days."
+      },
+      {
+        "id": "doc-574",
+        "source": "official",
+        "valid_from": "2027-04-30",
+        "valid_until": null,
+        "text": "The Umber-106 Starter administrator guide sets audit log storage at 45 days."
+      },
+      {
+        "id": "doc-902",
+        "source": "official",
+        "valid_from": "2027-01-25",
+        "valid_until": "2027-06-13",
+        "text": "Umber-106 Starter stores backup copies for 30 days."
+      },
+      {
+        "id": "doc-645",
+        "source": "official",
+        "valid_from": "2027-01-20",
+        "valid_until": null,
+        "text": "Umber-105 Starter audit history covers 90 days."
+      },
+      {
+        "id": "doc-387",
+        "source": "community",
+        "valid_from": "2027-02-10",
+        "valid_until": null,
+        "text": "Our Umber-106 Starter workspace shows 90 days of audit logs."
+      }
+    ],
+    "applicable": {
+      "doc-334": 90,
+      "doc-574": 45,
+      "doc-612": 90
+    }
+  },
+  {
+    "id": "x16",
+    "question": "For Floe-584 on the Team plan, how many days is the deleted-file recovery period?",
+    "as_of": "2028-03-01",
+    "documents": [
+      {
+        "id": "doc-286",
+        "source": "official",
+        "valid_from": "2027-12-03",
+        "valid_until": "2028-03-01",
+        "text": "Floe-584 Team retains deleted files for recovery for 30 days."
+      },
+      {
+        "id": "doc-819",
+        "source": "community",
+        "valid_from": "2027-12-22",
+        "valid_until": null,
+        "text": "We have 30 days of deleted-file recovery on the Team tier of Floe-584."
+      },
+      {
+        "id": "doc-674",
+        "source": "official",
+        "valid_from": "2027-12-09",
+        "valid_until": null,
+        "text": "Floe-584 Starter allows 60 days to restore deleted files."
+      },
+      {
+        "id": "doc-913",
+        "source": "official",
+        "valid_from": "2027-12-26",
+        "valid_until": "2028-06-30",
+        "text": "Floe-585 Team users have 28 days to reverse file deletion."
+      },
+      {
+        "id": "doc-808",
+        "source": "official",
+        "valid_from": "2028-03-02",
+        "valid_until": "2028-07-13",
+        "text": "The Floe-584 Team file deletion grace period is 45 days."
+      },
+      {
+        "id": "doc-551",
+        "source": "official",
+        "valid_from": "2027-12-07",
+        "valid_until": "2028-02-20",
+        "text": "Deleted files are available for restoration on Floe-584 Team for 14 days."
+      },
+      {
+        "id": "doc-656",
+        "source": "official",
+        "valid_from": "2028-01-03",
+        "valid_until": null,
+        "text": "Team accounts at Floe-584 keep backup copies for 45 days."
+      },
+      {
+        "id": "doc-736",
+        "source": "official",
+        "valid_from": "2028-03-01",
+        "valid_until": null,
+        "text": "To recover deleted files on Floe-584 Team, restore them from Trash within 28 days."
+      },
+      {
+        "id": "doc-772",
+        "source": "official",
+        "valid_from": "2027-11-18",
+        "valid_until": null,
+        "text": "Audit entries at Floe-584 on Team expire after 30 days."
+      }
+    ],
+    "applicable": {
+      "doc-736": 28
+    }
+  },
+  {
+    "id": "x17",
+    "question": "For Caligo-156 on the Business plan, how many days is the backup retention period?",
+    "as_of": "2026-06-30",
+    "documents": [
+      {
+        "id": "doc-654",
+        "source": "official",
+        "valid_from": "2026-05-23",
+        "valid_until": "2026-08-02",
+        "text": "Business accounts on Caligo-156 have a backup retention window of 90 days."
+      },
+      {
+        "id": "doc-908",
+        "source": "community",
+        "valid_from": "2026-05-17",
+        "valid_until": null,
+        "text": "We keep 180 days of backups with Caligo-156 Business."
+      },
+      {
+        "id": "doc-147",
+        "source": "official",
+        "valid_from": "2026-04-01",
+        "valid_until": "2026-08-04",
+        "text": "Caligo-156 Business has a deleted-file recovery window of 90 days."
+      },
+      {
+        "id": "doc-607",
+        "source": "official",
+        "valid_from": "2026-05-07",
+        "valid_until": "2026-06-14",
+        "text": "The backup retention setting for Caligo-156 Business is 30 days."
+      },
+      {
+        "id": "doc-862",
+        "source": "official",
+        "valid_from": "2026-05-18",
+        "valid_until": "2026-07-23",
+        "text": "The Caligo-156 Business backup archive keeps 90 days of snapshots."
+      },
+      {
+        "id": "doc-861",
+        "source": "official",
+        "valid_from": "2026-04-22",
+        "valid_until": "2026-11-26",
+        "text": "Caligo-156 Team retains backups for 60 days."
+      },
+      {
+        "id": "doc-755",
+        "source": "official",
+        "valid_from": "2026-05-18",
+        "valid_until": "2026-06-30",
+        "text": "Business customers of Caligo-156 can access 60 days of backup history."
+      },
+      {
+        "id": "doc-816",
+        "source": "official",
+        "valid_from": "2026-06-30",
+        "valid_until": null,
+        "text": "Backup storage on Caligo-155 Business extends for 90 days."
+      }
+    ],
+    "applicable": {
+      "doc-654": 90,
+      "doc-862": 90
+    }
+  },
+  {
+    "id": "x18",
+    "question": "For Cinna-615 on the Business plan, how many days is the audit-log retention period?",
+    "as_of": "2029-08-31",
+    "documents": [
+      {
+        "id": "doc-126",
+        "source": "official",
+        "valid_from": "2029-06-18",
+        "valid_until": "2030-01-05",
+        "text": "Backup archives on Cinna-615 Business expire after 60 days."
+      },
+      {
+        "id": "doc-458",
+        "source": "official",
+        "valid_from": "2029-05-25",
+        "valid_until": "2029-08-10",
+        "text": "Cinna-615 saves Business audit logs for 90 days."
+      },
+      {
+        "id": "doc-807",
+        "source": "official",
+        "valid_from": "2029-09-01",
+        "valid_until": "2029-10-02",
+        "text": "An audit record in Cinna-615 Business stays visible for 180 days."
+      },
+      {
+        "id": "doc-752",
+        "source": "community",
+        "valid_from": "2029-07-16",
+        "valid_until": null,
+        "text": "We were told Cinna-615 Business keeps 90 days of audit history."
+      },
+      {
+        "id": "doc-440",
+        "source": "official",
+        "valid_from": "2029-05-28",
+        "valid_until": null,
+        "text": "The Cinna-615 Starter audit log retains 180 days of entries."
+      },
+      {
+        "id": "doc-214",
+        "source": "official",
+        "valid_from": "2029-06-02",
+        "valid_until": null,
+        "text": "Cinna-615 offers Business customers 30 days to restore deleted files."
+      },
+      {
+        "id": "doc-924",
+        "source": "official",
+        "valid_from": "2029-05-28",
+        "valid_until": "2029-08-31",
+        "text": "Under Business on Cinna-615, the audit trail lasts 120 days."
+      },
+      {
+        "id": "doc-347",
+        "source": "official",
+        "valid_from": "2029-06-02",
+        "valid_until": "2029-11-26",
+        "text": "The audit-log retention period for Cinna-614 on Business is 120 days."
+      },
+      {
+        "id": "doc-719",
+        "source": "official",
+        "valid_from": "2029-05-20",
+        "valid_until": null,
+        "text": "Cinna-615 purges audit logs for Business after 365 days."
+      }
+    ],
+    "applicable": {
+      "doc-719": 365
+    }
+  },
+  {
+    "id": "x19",
+    "question": "For Keel-226 on the Starter plan, how many days is the deleted-file recovery period?",
+    "as_of": "2026-02-01",
+    "documents": [
+      {
+        "id": "doc-953",
+        "source": "official",
+        "valid_from": "2025-12-02",
+        "valid_until": null,
+        "text": "For Keel-226 Starter, the audit trail is stored for 14 days."
+      },
+      {
+        "id": "doc-320",
+        "source": "official",
+        "valid_from": "2025-12-04",
+        "valid_until": null,
+        "text": "File deletions on Keel-227 Starter can be undone for 30 days."
+      },
+      {
+        "id": "doc-663",
+        "source": "community",
+        "valid_from": "2025-11-08",
+        "valid_until": null,
+        "text": "On Keel-226 Starter I can restore files for 14 days following deletion."
+      },
+      {
+        "id": "doc-711",
+        "source": "official",
+        "valid_from": "2025-11-17",
+        "valid_until": null,
+        "text": "Keel-226 Starter customers get 30 days of backup history."
+      },
+      {
+        "id": "doc-683",
+        "source": "official",
+        "valid_from": "2025-10-23",
+        "valid_until": "2026-02-01",
+        "text": "The recycle bin holds deleted files in Keel-226 Starter for 14 days."
+      },
+      {
+        "id": "doc-753",
+        "source": "official",
+        "valid_from": "2026-02-02",
+        "valid_until": "2026-02-25",
+        "text": "The Keel-226 Starter recovery grace period for deleted files is 7 days."
+      },
+      {
+        "id": "doc-693",
+        "source": "official",
+        "valid_from": "2025-10-19",
+        "valid_until": "2026-01-04",
+        "text": "On Keel-226, the Starter plan sets a limit of 7 days for deleted-file recovery."
+      },
+      {
+        "id": "doc-780",
+        "source": "official",
+        "valid_from": "2026-02-01",
+        "valid_until": "2026-06-24",
+        "text": "Users with Keel-226 Business have 14 days to recover deleted files."
+      }
+    ],
+    "applicable": {}
+  },
+  {
+    "id": "x20",
+    "question": "For Linnea-650 on the Business plan, how many days is the backup retention period?",
+    "as_of": "2027-06-01",
+    "documents": [
+      {
+        "id": "doc-844",
+        "source": "official",
+        "valid_from": "2027-06-11",
+        "valid_until": "2027-10-16",
+        "text": "Linnea-650 offers 180 days of backup retention with Business."
+      },
+      {
+        "id": "doc-446",
+        "source": "official",
+        "valid_from": "2027-03-05",
+        "valid_until": "2027-06-01",
+        "text": "Backup archives expire on Linnea-650 Business after 120 days."
+      },
+      {
+        "id": "doc-445",
+        "source": "community",
+        "valid_from": "2027-04-11",
+        "valid_until": "2027-07-11",
+        "text": "Our Linnea-650 Business backup library holds 180 days of data."
+      },
+      {
+        "id": "doc-211",
+        "source": "official",
+        "valid_from": "2027-02-26",
+        "valid_until": "2027-05-09",
+        "text": "Linnea-650 keeps Business workspace backups for 90 days."
+      },
+      {
+        "id": "doc-417",
+        "source": "official",
+        "valid_from": "2027-04-12",
+        "valid_until": "2027-07-22",
+        "text": "Audit logs are retained on Linnea-650 Business for 120 days."
+      },
+      {
+        "id": "doc-805",
+        "source": "official",
+        "valid_from": "2027-06-01",
+        "valid_until": null,
+        "text": "Under Linnea-650 Team, the backup retention window is 120 days."
+      },
+      {
+        "id": "doc-700",
+        "source": "official",
+        "valid_from": "2027-04-07",
+        "valid_until": null,
+        "text": "Linnea-649 Business backs up workspaces and retains those copies for 180 days."
+      },
+      {
+        "id": "doc-299",
+        "source": "official",
+        "valid_from": "2027-03-05",
+        "valid_until": "2027-06-18",
+        "text": "Linnea-650 Business keeps deleted files for recovery for 90 days."
+      }
+    ],
+    "applicable": {}
+  },
+  {
+    "id": "x21",
+    "question": "For Breccia-540 on the Team plan, how many days is the backup retention period?",
+    "as_of": "2029-11-01",
+    "documents": [
+      {
+        "id": "doc-828",
+        "source": "community",
+        "valid_from": "2029-09-07",
+        "valid_until": null,
+        "text": "On Breccia-540 Team we have 90 days of backup retention."
+      },
+      {
+        "id": "doc-855",
+        "source": "official",
+        "valid_from": "2029-09-06",
+        "valid_until": "2030-02-23",
+        "text": "The Team package for Breccia-541 keeps each backup for 90 days."
+      },
+      {
+        "id": "doc-939",
+        "source": "official",
+        "valid_from": "2029-11-02",
+        "valid_until": "2030-03-18",
+        "text": "Breccia-540 Team saves recovery snapshots in the backup archive for 90 days."
+      },
+      {
+        "id": "doc-901",
+        "source": "official",
+        "valid_from": "2029-07-17",
+        "valid_until": null,
+        "text": "The recycle bin on Breccia-540 Team holds deleted files for 30 days."
+      },
+      {
+        "id": "doc-564",
+        "source": "official",
+        "valid_from": "2029-11-01",
+        "valid_until": "2030-02-03",
+        "text": "Breccia-540 retains backup snapshots for 60 days with Starter."
+      },
+      {
+        "id": "doc-998",
+        "source": "official",
+        "valid_from": "2029-08-28",
+        "valid_until": null,
+        "text": "Breccia-540 retains the audit logs of Team accounts for 90 days."
+      },
+      {
+        "id": "doc-614",
+        "source": "official",
+        "valid_from": "2029-07-22",
+        "valid_until": "2029-11-01",
+        "text": "Breccia-540 Team provides 60 days of backup history."
+      }
+    ],
+    "applicable": {}
+  },
+  {
+    "id": "x22",
+    "question": "For Arven-743 on the Starter plan, how many days is the backup retention period?",
+    "as_of": "2028-01-01",
+    "documents": [
+      {
+        "id": "doc-396",
+        "source": "official",
+        "valid_from": "2028-01-01",
+        "valid_until": "2028-04-24",
+        "text": "Arven-743 Starter stores its workspace backups for 21 days."
+      },
+      {
+        "id": "doc-966",
+        "source": "official",
+        "valid_from": "2027-10-11",
+        "valid_until": null,
+        "text": "Starter users of Arven-743 can recover deleted files for 14 days."
+      },
+      {
+        "id": "doc-394",
+        "source": "official",
+        "valid_from": "2027-09-20",
+        "valid_until": "2028-03-12",
+        "text": "Arven-744 keeps backup snapshots on Starter for 14 days."
+      },
+      {
+        "id": "doc-448",
+        "source": "official",
+        "valid_from": "2027-11-15",
+        "valid_until": null,
+        "text": "Daily restore points remain in the backup library on Arven-743 Starter for 14 days."
+      },
+      {
+        "id": "doc-528",
+        "source": "official",
+        "valid_from": "2027-10-19",
+        "valid_until": null,
+        "text": "Backups in Arven-743 Team are preserved for 30 days."
+      },
+      {
+        "id": "doc-533",
+        "source": "official",
+        "valid_from": "2028-01-13",
+        "valid_until": null,
+        "text": "The Starter edition of Arven-743 keeps backups for 30 days."
+      },
+      {
+        "id": "doc-870",
+        "source": "official",
+        "valid_from": "2027-11-15",
+        "valid_until": "2028-01-01",
+        "text": "Arven-743 has set the backup retention period for Starter to 21 days."
+      },
+      {
+        "id": "doc-343",
+        "source": "community",
+        "valid_from": "2027-10-06",
+        "valid_until": "2028-01-28",
+        "text": "My Arven-743 Starter account has a backup retention period of 21 days."
+      },
+      {
+        "id": "doc-410",
+        "source": "official",
+        "valid_from": "2027-11-21",
+        "valid_until": "2028-03-29",
+        "text": "The Starter subscription includes 21 days of backups on Arven-743."
+      }
+    ],
+    "applicable": {
+      "doc-396": 21,
+      "doc-410": 21,
+      "doc-448": 14
+    }
+  },
+  {
+    "id": "x23",
+    "question": "For Veloa-126 on the Team plan, how many days is the backup retention period?",
+    "as_of": "2030-01-01",
+    "documents": [
+      {
+        "id": "doc-103",
+        "source": "official",
+        "valid_from": "2029-09-30",
+        "valid_until": "2030-01-01",
+        "text": "Backups are retained for 30 days in Veloa-126 Team."
+      },
+      {
+        "id": "doc-706",
+        "source": "official",
+        "valid_from": "2029-11-22",
+        "valid_until": "2030-05-08",
+        "text": "For Veloa-126 on Business, the backup retention period is 30 days."
+      },
+      {
+        "id": "doc-710",
+        "source": "community",
+        "valid_from": "2029-11-21",
+        "valid_until": "2030-04-04",
+        "text": "I'm seeing 60 days of backups in Veloa-126 Team."
+      },
+      {
+        "id": "doc-699",
+        "source": "official",
+        "valid_from": "2029-10-25",
+        "valid_until": "2029-12-27",
+        "text": "Veloa-126 provides 30 days of backup history under Team."
+      },
+      {
+        "id": "doc-373",
+        "source": "official",
+        "valid_from": "2030-01-01",
+        "valid_until": "2030-03-06",
+        "text": "The backup service for Veloa-126 Team discards snapshots after 45 days."
+      },
+      {
+        "id": "doc-591",
+        "source": "official",
+        "valid_from": "2029-09-19",
+        "valid_until": "2030-02-18",
+        "text": "Veloa-126 Team keeps deleted files in Trash for 45 days."
+      },
+      {
+        "id": "doc-511",
+        "source": "official",
+        "valid_from": "2029-10-21",
+        "valid_until": "2030-02-03",
+        "text": "Veloa-125 Team users can restore saved backup copies for 60 days."
+      }
+    ],
+    "applicable": {
+      "doc-373": 45
+    }
+  },
+  {
+    "id": "x24",
+    "question": "For Kestri-209 on the Team plan, how many days is the deleted-file recovery period?",
+    "as_of": "2025-10-31",
+    "documents": [
+      {
+        "id": "doc-623",
+        "source": "official",
+        "valid_from": "2025-10-31",
+        "valid_until": "2026-01-08",
+        "text": "The Kestri-209 Team audit log holds 45 days of data."
+      },
+      {
+        "id": "doc-942",
+        "source": "official",
+        "valid_from": "2025-08-19",
+        "valid_until": null,
+        "text": "Kestri-209 Business keeps deleted files in the recovery area for 60 days."
+      },
+      {
+        "id": "doc-629",
+        "source": "community",
+        "valid_from": "2025-08-11",
+        "valid_until": "2026-01-03",
+        "text": "On Kestri-209 Team the recycle bin keeps deleted files for 90 days."
+      },
+      {
+        "id": "doc-378",
+        "source": "official",
+        "valid_from": "2025-08-12",
+        "valid_until": "2025-10-31",
+        "text": "For Team accounts on Kestri-209 the window to restore deleted files spans 30 days."
+      },
+      {
+        "id": "doc-881",
+        "source": "official",
+        "valid_from": "2025-09-16",
+        "valid_until": null,
+        "text": "Deleted-file recovery for Team on Kestri-208 covers 30 days."
+      },
+      {
+        "id": "doc-877",
+        "source": "official",
+        "valid_from": "2025-09-16",
+        "valid_until": "2026-01-11",
+        "text": "Under the Team plan, Kestri-209 empties deleted files from Trash after 45 days."
+      },
+      {
+        "id": "doc-803",
+        "source": "official",
+        "valid_from": "2025-08-01",
+        "valid_until": null,
+        "text": "Kestri-209 Team supports recovering a file for 45 days from its deletion."
+      }
+    ],
+    "applicable": {
+      "doc-803": 45,
+      "doc-877": 45
+    }
+  },
+  {
+    "id": "x25",
+    "question": "For Oxbow-671 on the Team plan, how many days is the deleted-file recovery period?",
+    "as_of": "2027-08-08",
+    "documents": [
+      {
+        "id": "doc-599",
+        "source": "official",
+        "valid_from": "2027-06-29",
+        "valid_until": "2027-12-18",
+        "text": "A file trashed on Oxbow-671 Business is recoverable for 30 days."
+      },
+      {
+        "id": "doc-196",
+        "source": "community",
+        "valid_from": "2027-05-16",
+        "valid_until": null,
+        "text": "My Oxbow-671 Team account lets me roll back file deletions for 30 days."
+      },
+      {
+        "id": "doc-571",
+        "source": "official",
+        "valid_from": "2027-04-29",
+        "valid_until": "2027-12-09",
+        "text": "The Oxbow-671 Team plan lets users restore deleted files for 30 days after removal."
+      },
+      {
+        "id": "doc-137",
+        "source": "official",
+        "valid_from": "2027-05-30",
+        "valid_until": "2027-08-28",
+        "text": "The Oxbow-671 Team backup archive holds 21 days of snapshots."
+      },
+      {
+        "id": "doc-854",
+        "source": "official",
+        "valid_from": "2027-05-17",
+        "valid_until": "2027-09-06",
+        "text": "Oxbow-671 includes 30 days of recovery for deleted files on Team."
+      },
+      {
+        "id": "doc-906",
+        "source": "official",
+        "valid_from": "2027-08-08",
+        "valid_until": null,
+        "text": "Files in the Oxbow-671 Team recycle bin are available to restore for 21 days."
+      },
+      {
+        "id": "doc-474",
+        "source": "official",
+        "valid_from": "2027-05-22",
+        "valid_until": "2027-08-08",
+        "text": "Oxbow-671 Team customers have 21 days to bring a deleted file back."
+      },
+      {
+        "id": "doc-488",
+        "source": "official",
+        "valid_from": "2027-08-11",
+        "valid_until": null,
+        "text": "Oxbow-671 Team allows 30 days for deleted-file recovery."
+      }
+    ],
+    "applicable": {
+      "doc-571": 30,
+      "doc-854": 30,
+      "doc-906": 21
+    }
+  },
+  {
+    "id": "x26",
+    "question": "For Stilla-039 on the Starter plan, how many days is the backup retention period?",
+    "as_of": "2028-02-29",
+    "documents": [
+      {
+        "id": "doc-727",
+        "source": "official",
+        "valid_from": "2027-12-26",
+        "valid_until": "2028-02-29",
+        "text": "The Starter plan for Stilla-039 includes 14 days of backup history."
+      },
+      {
+        "id": "doc-611",
+        "source": "community",
+        "valid_from": "2027-11-14",
+        "valid_until": null,
+        "text": "The backup retention period for our Stilla-039 Starter account is 14 days."
+      },
+      {
+        "id": "doc-245",
+        "source": "official",
+        "valid_from": "2028-02-29",
+        "valid_until": "2028-04-26",
+        "text": "Stilla-039 Business offers backup retention of 30 days."
+      },
+      {
+        "id": "doc-825",
+        "source": "official",
+        "valid_from": "2027-11-23",
+        "valid_until": null,
+        "text": "For Stilla-038 Starter the backup retention policy specifies 14 days."
+      },
+      {
+        "id": "doc-653",
+        "source": "official",
+        "valid_from": "2027-11-30",
+        "valid_until": "2028-04-05",
+        "text": "The Starter plan for Stilla-039 provides access to audit logs for 30 days."
+      },
+      {
+        "id": "doc-523",
+        "source": "official",
+        "valid_from": "2027-12-10",
+        "valid_until": null,
+        "text": "On Stilla-039 Starter, deleted files can be retrieved for 30 days."
+      },
+      {
+        "id": "doc-207",
+        "source": "official",
+        "valid_from": "2027-11-22",
+        "valid_until": "2028-02-20",
+        "text": "Starter workspaces on Stilla-039 store backup copies for 7 days."
+      },
+      {
+        "id": "doc-496",
+        "source": "official",
+        "valid_from": "2028-03-01",
+        "valid_until": "2028-04-26",
+        "text": "For the Starter tier of Stilla-039, backups expire after 30 days."
+      }
+    ],
+    "applicable": {}
+  },
+  {
+    "id": "x27",
+    "question": "For Pursa-253 on the Team plan, how many days is the audit-log retention period?",
+    "as_of": "2027-03-11",
+    "documents": [
+      {
+        "id": "doc-721",
+        "source": "community",
+        "valid_from": "2026-11-30",
+        "valid_until": "2027-07-28",
+        "text": "Pursa-253 Team audit entries stick around for 28 days."
+      },
+      {
+        "id": "doc-821",
+        "source": "official",
+        "valid_from": "2026-12-31",
+        "valid_until": null,
+        "text": "Pursa-253 Starter offers an audit-log retention period of 60 days."
+      },
+      {
+        "id": "doc-287",
+        "source": "official",
+        "valid_from": "2026-12-04",
+        "valid_until": "2027-03-26",
+        "text": "For Pursa-253 on Team the backup history extends back 30 days."
+      },
+      {
+        "id": "doc-573",
+        "source": "official",
+        "valid_from": "2026-12-11",
+        "valid_until": "2027-03-11",
+        "text": "On the Team package Pursa-253 preserves 28 days of audit events."
+      },
+      {
+        "id": "doc-379",
+        "source": "official",
+        "valid_from": "2027-03-11",
+        "valid_until": null,
+        "text": "The audit log in Pursa-252 Team holds records for 28 days."
+      },
+      {
+        "id": "doc-840",
+        "source": "official",
+        "valid_from": "2026-12-12",
+        "valid_until": null,
+        "text": "Under the Team plan, Pursa-253 stores audit records for 30 days."
+      },
+      {
+        "id": "doc-806",
+        "source": "official",
+        "valid_from": "2027-01-01",
+        "valid_until": null,
+        "text": "The Pursa-253 audit log records activity on Team for 28 days."
+      },
+      {
+        "id": "doc-577",
+        "source": "official",
+        "valid_from": "2026-12-07",
+        "valid_until": null,
+        "text": "Deleted files stay recoverable on Pursa-253 Team for 14 days."
+      },
+      {
+        "id": "doc-165",
+        "source": "official",
+        "valid_from": "2027-03-12",
+        "valid_until": "2027-06-26",
+        "text": "Team subscriptions to Pursa-253 get 90 days of audit history."
+      }
+    ],
+    "applicable": {
+      "doc-806": 28,
+      "doc-840": 30
+    }
+  },
+  {
+    "id": "x28",
+    "question": "For Vetch-531 on the Business plan, how many days is the deleted-file recovery period?",
+    "as_of": "2028-12-01",
+    "documents": [
+      {
+        "id": "doc-834",
+        "source": "official",
+        "valid_from": "2028-10-12",
+        "valid_until": "2029-04-26",
+        "text": "Vetch-531 sets the deleted-file recovery period on Starter at 90 days."
+      },
+      {
+        "id": "doc-335",
+        "source": "official",
+        "valid_from": "2028-09-26",
+        "valid_until": "2028-12-01",
+        "text": "Vetch-531 Business stores deleted files in Trash for 45 days."
+      },
+      {
+        "id": "doc-568",
+        "source": "official",
+        "valid_from": "2028-08-15",
+        "valid_until": "2029-04-03",
+        "text": "On Vetch-531 Business backup snapshots remain available for 90 days."
+      },
+      {
+        "id": "doc-636",
+        "source": "official",
+        "valid_from": "2028-10-17",
+        "valid_until": null,
+        "text": "Vetch-531 Business lets users recover deleted files for 60 days."
+      },
+      {
+        "id": "doc-463",
+        "source": "official",
+        "valid_from": "2028-12-01",
+        "valid_until": "2029-04-20",
+        "text": "Deleted files stay in the recycle bin for 60 days with Business on Vetch-531."
+      },
+      {
+        "id": "doc-558",
+        "source": "community",
+        "valid_from": "2028-09-29",
+        "valid_until": "2029-04-29",
+        "text": "Our Business subscription on Vetch-531 allows 45 days to recover deleted files."
+      },
+      {
+        "id": "doc-887",
+        "source": "official",
+        "valid_from": "2028-12-02",
+        "valid_until": null,
+        "text": "Vetch-531 on Business offers 90 days of file recovery after deletion."
+      },
+      {
+        "id": "doc-890",
+        "source": "official",
+        "valid_from": "2028-09-17",
+        "valid_until": "2028-12-18",
+        "text": "Vetch-531 Business records 90 days of audit history."
+      },
+      {
+        "id": "doc-770",
+        "source": "official",
+        "valid_from": "2028-10-21",
+        "valid_until": "2029-04-04",
+        "text": "Files deleted on Vetch-532 Business can be restored for 30 days."
+      }
+    ],
+    "applicable": {
+      "doc-463": 60,
+      "doc-636": 60
+    }
+  },
+  {
+    "id": "x29",
+    "question": "For Lantra-763 on the Business plan, how many days is the deleted-file recovery period?",
+    "as_of": "2026-07-01",
+    "documents": [
+      {
+        "id": "doc-354",
+        "source": "official",
+        "valid_from": "2026-04-24",
+        "valid_until": "2026-11-25",
+        "text": "Lantra-763 Business stores trashed files for 90 days so users can restore them."
+      },
+      {
+        "id": "doc-536",
+        "source": "official",
+        "valid_from": "2026-07-01",
+        "valid_until": null,
+        "text": "Removed files can be recovered on Lantra-763 Business for 60 days."
+      },
+      {
+        "id": "doc-982",
+        "source": "official",
+        "valid_from": "2026-05-21",
+        "valid_until": "2026-06-20",
+        "text": "Lantra-763 Business keeps deleted files for 60 days before purging them."
+      },
+      {
+        "id": "doc-644",
+        "source": "official",
+        "valid_from": "2026-04-20",
+        "valid_until": null,
+        "text": "Lantra-763 Business includes 180 days of backup retention."
+      },
+      {
+        "id": "doc-252",
+        "source": "official",
+        "valid_from": "2026-04-10",
+        "valid_until": null,
+        "text": "The Business plan on Lantra-762 allows 60 days of deleted-file recovery."
+      },
+      {
+        "id": "doc-370",
+        "source": "community",
+        "valid_from": "2026-04-18",
+        "valid_until": "2026-11-06",
+        "text": "My Business workspace on Lantra-763 has 90 days of deleted-file recovery."
+      },
+      {
+        "id": "doc-610",
+        "source": "official",
+        "valid_from": "2026-07-02",
+        "valid_until": "2026-09-08",
+        "text": "Under the Business plan Lantra-763 keeps deleted files for 60 days."
+      },
+      {
+        "id": "doc-932",
+        "source": "official",
+        "valid_from": "2026-05-23",
+        "valid_until": null,
+        "text": "Lantra-763 Starter gives workspace owners 90 days for recovery of deleted files."
+      }
+    ],
+    "applicable": {
+      "doc-354": 90,
+      "doc-536": 60
+    }
+  },
+  {
+    "id": "x30",
+    "question": "For Meren-682 on the Team plan, how many days is the audit-log retention period?",
+    "as_of": "2029-09-01",
+    "documents": [
+      {
+        "id": "doc-502",
+        "source": "official",
+        "valid_from": "2029-07-08",
+        "valid_until": "2029-09-01",
+        "text": "Meren-682 Team maintains 14 days of administrator audit history."
+      },
+      {
+        "id": "doc-968",
+        "source": "official",
+        "valid_from": "2029-05-17",
+        "valid_until": null,
+        "text": "Meren-682 Team keeps audit entries on file for 30 days."
+      },
+      {
+        "id": "doc-639",
+        "source": "official",
+        "valid_from": "2029-07-27",
+        "valid_until": "2030-01-14",
+        "text": "Under Meren-682 Business the audit log rolls off after 90 days."
+      },
+      {
+        "id": "doc-765",
+        "source": "official",
+        "valid_from": "2029-07-12",
+        "valid_until": null,
+        "text": "Meren-683 Team provides a searchable audit trail covering 90 days."
+      },
+      {
+        "id": "doc-541",
+        "source": "community",
+        "valid_from": "2029-07-10",
+        "valid_until": "2029-10-10",
+        "text": "Meren-682 users on Team can query 120 days of audit logs."
+      },
+      {
+        "id": "doc-798",
+        "source": "official",
+        "valid_from": "2029-07-23",
+        "valid_until": null,
+        "text": "Admins on Meren-682 Team can review 30 days of audit logs."
+      },
+      {
+        "id": "doc-726",
+        "source": "official",
+        "valid_from": "2029-09-04",
+        "valid_until": null,
+        "text": "The audit-log retention period for Meren-682 Team is 45 days."
+      },
+      {
+        "id": "doc-729",
+        "source": "official",
+        "valid_from": "2029-09-01",
+        "valid_until": "2029-12-07",
+        "text": "The audit log for Meren-682 on Team covers the preceding 30 days."
+      }
+    ],
+    "applicable": {
+      "doc-729": 30,
+      "doc-798": 30,
+      "doc-968": 30
+    }
+  },
+  {
+    "id": "x31",
+    "question": "For Asterin-490 on the Starter plan, how many days is the audit-log retention period?",
+    "as_of": "2029-06-21",
+    "documents": [
+      {
+        "id": "doc-848",
+        "source": "official",
+        "valid_from": "2029-06-21",
+        "valid_until": null,
+        "text": "Asterin-490 enables deleted-file recovery for 21 days on Starter."
+      },
+      {
+        "id": "doc-999",
+        "source": "official",
+        "valid_from": "2029-04-27",
+        "valid_until": "2029-10-25",
+        "text": "Audit-log retention on Asterin-490 Team lasts 90 days."
+      },
+      {
+        "id": "doc-760",
+        "source": "official",
+        "valid_from": "2029-06-22",
+        "valid_until": null,
+        "text": "The Starter plan for Asterin-490 provides 90 days of audit-log retention."
+      },
+      {
+        "id": "doc-867",
+        "source": "official",
+        "valid_from": "2029-03-20",
+        "valid_until": "2029-05-31",
+        "text": "Asterin-490 keeps the audit history of Starter administrators for 14 days."
+      },
+      {
+        "id": "doc-790",
+        "source": "community",
+        "valid_from": "2029-04-20",
+        "valid_until": "2029-07-19",
+        "text": "On Asterin-490 Starter I can still see audit events going back 60 days."
+      },
+      {
+        "id": "doc-743",
+        "source": "official",
+        "valid_from": "2029-03-26",
+        "valid_until": "2029-07-07",
+        "text": "Starter accounts on Asterin-489 include 180 days of audit history."
+      },
+      {
+        "id": "doc-747",
+        "source": "official",
+        "valid_from": "2029-03-31",
+        "valid_until": "2029-06-21",
+        "text": "The Starter tier on Asterin-490 retains audit records for 60 days."
+      },
+      {
+        "id": "doc-959",
+        "source": "official",
+        "valid_from": "2029-04-14",
+        "valid_until": null,
+        "text": "Asterin-490 Starter backups are kept for 30 days."
+      },
+      {
+        "id": "doc-406",
+        "source": "official",
+        "valid_from": "2029-05-01",
+        "valid_until": null,
+        "text": "Backups for Asterin-489 Team can be downloaded for 7 days."
+      }
+    ],
+    "applicable": {}
+  },
+  {
+    "id": "x32",
+    "question": "For Toril-804 on the Business plan, how many days is the backup retention period?",
+    "as_of": "2029-04-01",
+    "documents": [
+      {
+        "id": "doc-433",
+        "source": "official",
+        "valid_from": "2029-01-26",
+        "valid_until": "2029-05-27",
+        "text": "Under Team, Toril-804 keeps backup copies for 60 days."
+      },
+      {
+        "id": "doc-192",
+        "source": "official",
+        "valid_from": "2029-02-15",
+        "valid_until": "2029-06-06",
+        "text": "The Business plan for Toril-804 keeps deleted files available for recovery for 120 days."
+      },
+      {
+        "id": "doc-763",
+        "source": "official",
+        "valid_from": "2029-04-01",
+        "valid_until": null,
+        "text": "On Toril-804 Business, the backup console keeps each restore point for 180 days."
+      },
+      {
+        "id": "doc-233",
+        "source": "official",
+        "valid_from": "2029-02-23",
+        "valid_until": null,
+        "text": "On Toril-805 Business, the backup retention period is 120 days."
+      },
+      {
+        "id": "doc-864",
+        "source": "community",
+        "valid_from": "2029-01-10",
+        "valid_until": "2029-05-20",
+        "text": "Our Toril-804 Business subscription comes with 120 days of backups."
+      },
+      {
+        "id": "doc-810",
+        "source": "official",
+        "valid_from": "2028-12-18",
+        "valid_until": "2029-03-18",
+        "text": "Toril-804 Business holds its backup snapshots for 180 days."
+      },
+      {
+        "id": "doc-537",
+        "source": "official",
+        "valid_from": "2029-01-15",
+        "valid_until": null,
+        "text": "The backup policy for Business accounts on Toril-804 provides 120 days of coverage."
+      }
+    ],
+    "applicable": {
+      "doc-537": 120,
+      "doc-763": 180
+    }
+  },
+  {
+    "id": "x33",
+    "question": "For Fennor-173 on the Starter plan, how many days is the backup retention period?",
+    "as_of": "2026-05-31",
+    "documents": [
+      {
+        "id": "doc-586",
+        "source": "official",
+        "valid_from": "2026-06-01",
+        "valid_until": null,
+        "text": "The Starter plan at Fennor-173 offers 30 days of backup retention."
+      },
+      {
+        "id": "doc-250",
+        "source": "official",
+        "valid_from": "2026-02-11",
+        "valid_until": "2026-06-24",
+        "text": "On Fennor-173 Business the backup archive spans 30 days."
+      },
+      {
+        "id": "doc-730",
+        "source": "official",
+        "valid_from": "2026-05-31",
+        "valid_until": null,
+        "text": "Starter users of Fennor-173 can inspect audit events for 14 days."
+      },
+      {
+        "id": "doc-468",
+        "source": "official",
+        "valid_from": "2026-02-25",
+        "valid_until": null,
+        "text": "Fennor-173 Starter allows file restoration from Trash for 7 days."
+      },
+      {
+        "id": "doc-860",
+        "source": "official",
+        "valid_from": "2026-03-06",
+        "valid_until": "2026-07-10",
+        "text": "Fennor-172 Starter retains backup copies for 21 days."
+      },
+      {
+        "id": "doc-166",
+        "source": "official",
+        "valid_from": "2026-02-28",
+        "valid_until": "2026-05-31",
+        "text": "For Fennor-173 Starter the backup retention period is 7 days."
+      },
+      {
+        "id": "doc-127",
+        "source": "official",
+        "valid_from": "2026-02-11",
+        "valid_until": null,
+        "text": "Fennor-173 Starter keeps each scheduled backup for 14 days."
+      },
+      {
+        "id": "doc-866",
+        "source": "community",
+        "valid_from": "2026-02-21",
+        "valid_until": "2026-10-12",
+        "text": "My Starter workspace on Fennor-173 gives me 30 days of backup history."
+      }
+    ],
+    "applicable": {
+      "doc-127": 14
+    }
+  },
+  {
+    "id": "x34",
+    "question": "For Savi-415 on the Business plan, how many days is the deleted-file recovery period?",
+    "as_of": "2029-02-28",
+    "documents": [
+      {
+        "id": "doc-425",
+        "source": "official",
+        "valid_from": "2029-03-01",
+        "valid_until": "2029-07-01",
+        "text": "Deleted-file recovery on Savi-415 Business is set to 180 days."
+      },
+      {
+        "id": "doc-173",
+        "source": "official",
+        "valid_from": "2028-12-30",
+        "valid_until": null,
+        "text": "Savi-415 Business includes 90 days of searchable audit records."
+      },
+      {
+        "id": "doc-951",
+        "source": "community",
+        "valid_from": "2029-01-07",
+        "valid_until": null,
+        "text": "The Savi-415 Business plan lets me restore deleted files for 90 days."
+      },
+      {
+        "id": "doc-987",
+        "source": "official",
+        "valid_from": "2029-01-18",
+        "valid_until": "2029-07-12",
+        "text": "The Business tier on Savi-415 includes backups retained for 60 days."
+      },
+      {
+        "id": "doc-400",
+        "source": "official",
+        "valid_from": "2029-01-24",
+        "valid_until": "2029-07-27",
+        "text": "On Savi-414 Business, deleted files remain recoverable for 90 days."
+      },
+      {
+        "id": "doc-692",
+        "source": "official",
+        "valid_from": "2029-02-28",
+        "valid_until": null,
+        "text": "The Savi-415 Starter plan retains deleted files in Trash for 90 days."
+      },
+      {
+        "id": "doc-851",
+        "source": "official",
+        "valid_from": "2028-12-29",
+        "valid_until": "2029-02-28",
+        "text": "Savi-415 Business subscribers can recover files up to 90 days after deletion."
+      }
+    ],
+    "applicable": {}
+  },
+  {
+    "id": "x35",
+    "question": "For Sorva-708 on the Business plan, how many days is the audit-log retention period?",
+    "as_of": "2025-06-30",
+    "documents": [
+      {
+        "id": "doc-503",
+        "source": "official",
+        "valid_from": "2025-05-25",
+        "valid_until": "2025-11-14",
+        "text": "The Sorva-708 Business recovery window for deleted files is 45 days."
+      },
+      {
+        "id": "doc-393",
+        "source": "official",
+        "valid_from": "2025-07-11",
+        "valid_until": "2025-11-04",
+        "text": "Sorva-708 Business keeps the administrative audit trail for 365 days."
+      },
+      {
+        "id": "doc-781",
+        "source": "community",
+        "valid_from": "2025-03-28",
+        "valid_until": "2025-11-26",
+        "text": "We have 365 days of audit logs on Sorva-708 Business."
+      },
+      {
+        "id": "doc-740",
+        "source": "official",
+        "valid_from": "2025-05-19",
+        "valid_until": "2025-06-26",
+        "text": "Business customers on Sorva-708 have 180 days of audit-log retention."
+      },
+      {
+        "id": "doc-884",
+        "source": "official",
+        "valid_from": "2025-06-30",
+        "valid_until": "2025-10-19",
+        "text": "With Business on Sorva-707, audit entries are visible for 365 days."
+      },
+      {
+        "id": "doc-426",
+        "source": "official",
+        "valid_from": "2025-05-10",
+        "valid_until": null,
+        "text": "For Sorva-708 Business, 180 days of backup history are available."
+      },
+      {
+        "id": "doc-684",
+        "source": "official",
+        "valid_from": "2025-05-03",
+        "valid_until": "2025-06-30",
+        "text": "Business workspaces at Sorva-708 are entitled to 180 days of audit history."
+      },
+      {
+        "id": "doc-380",
+        "source": "official",
+        "valid_from": "2025-05-20",
+        "valid_until": "2025-09-05",
+        "text": "The audit trail on Sorva-708 Starter is retained for 180 days."
+      }
+    ],
+    "applicable": {}
+  },
+  {
+    "id": "x36",
+    "question": "For Elfin-350 on the Starter plan, how many days is the deleted-file recovery period?",
+    "as_of": "2028-02-28",
+    "documents": [
+      {
+        "id": "doc-316",
+        "source": "official",
+        "valid_from": "2028-03-01",
+        "valid_until": "2028-04-03",
+        "text": "The recovery period for deleted files on Elfin-350 Starter lasts 14 days."
+      },
+      {
+        "id": "doc-359",
+        "source": "official",
+        "valid_from": "2027-12-06",
+        "valid_until": "2028-02-28",
+        "text": "Elfin-350 Starter supports deleted-file recovery for 14 days."
+      },
+      {
+        "id": "doc-469",
+        "source": "official",
+        "valid_from": "2028-01-07",
+        "valid_until": null,
+        "text": "Backup retention for Starter users on Elfin-350 is set to 14 days."
+      },
+      {
+        "id": "doc-961",
+        "source": "official",
+        "valid_from": "2027-12-04",
+        "valid_until": null,
+        "text": "Elfin-350 Starter provides 7 days of audit history."
+      },
+      {
+        "id": "doc-668",
+        "source": "official",
+        "valid_from": "2027-11-11",
+        "valid_until": "2028-03-24",
+        "text": "Starter subscribers to Elfin-350 have 7 days to restore files from Trash."
+      },
+      {
+        "id": "doc-548",
+        "source": "community",
+        "valid_from": "2027-12-02",
+        "valid_until": "2028-07-09",
+        "text": "On Elfin-350 Starter my deleted files can be recovered for 21 days."
+      },
+      {
+        "id": "doc-189",
+        "source": "official",
+        "valid_from": "2028-02-28",
+        "valid_until": null,
+        "text": "Elfin-350 includes 45 days of deleted-file recovery on Business."
+      },
+      {
+        "id": "doc-521",
+        "source": "official",
+        "valid_from": "2027-12-07",
+        "valid_until": "2028-06-16",
+        "text": "Starter subscribers to Elfin-351 may recover deleted files for 30 days."
+      }
+    ],
+    "applicable": {
+      "doc-668": 7
+    }
+  }
+]

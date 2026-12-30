@@ -1,6 +1,7 @@
 task: Improve EvidenceGate answerable-case success without weakening evidence requirements
 status: final_confirmation_passed
-user_authorization: Continue model optimization on this computer only; no cloud fees; update README and GitHub only after verified quality
+environment: Local Apple M4 Pro with 24 GB of unified memory
+provenance: AI-assisted experiment design, implementation and analysis
 active_protocol: experiments/v31/protocol.json
 active_registry: experiments/v31/registry.json
 active_run: runs/v31-crossed-r8

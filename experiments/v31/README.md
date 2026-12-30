@@ -1,6 +1,6 @@
 # V3.1 evidence index
 
-This directory records the local, user-authorized continuation after V2 failed. It keeps planning evidence, development selection and final confirmation separate. The selected 2400-step model passed the seven frozen test gates: 1437/1440 strict, 720/720 answerable, 58/60 complete groups. Three failures remain at a cross-month future-validity boundary; that post-hoc subgroup is only 1/4 correct.
+This directory contains the V3.1 data freeze, development runs and a single test confirmation. The 2,400-step checkpoint passed all seven criteria. It produced 1,437 correct decisions across 1,440 cases, including all 720 that called for an answer. In 58 of 60 product groups every variant passed. All three errors fell in a four-case subset identified after testing, where a policy took effect on the first day of the following month.
 
 | Stage | Records |
 | --- | --- |

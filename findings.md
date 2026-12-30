@@ -1,6 +1,6 @@
 # EvidenceGate optimization record
 
-This record continues the user-authorized local optimization after the published V2 quality failure. It records measured evidence separately from plans. No cloud GPU or paid inference is used.
+V2 answered only 10 of 80 answerable test cases correctly. This record traces the diagnosis on training and development data and the subsequent V3.1 confirmation. All training and inference ran locally.
 
 1. **The main V2 failure is the action decision.** Existing answer emissions on answerable cases copied values and citations correctly, but many answerable cases emitted search/abstain. A stratified 64-row train/dev diagnostic also found this failure on training examples. Correct-prefix copying is conditional evidence, not proof that every refused case would answer correctly.
 2. **Low average loss is insufficient evidence.** Manual shifted completion CE matches the installed Transformers loss within 7.45e-9. Prompt tokens are masked. Action tokens account for about 99.7% of residual NLL in the diagnostic; this is not a gradient-norm measurement. Action weighting was deferred.

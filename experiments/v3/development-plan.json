@@ -1,7 +1,7 @@
 {
   "format": "evidence-gate-v3-development-plan-v1",
   "created_at": "2026-10-27T12:09:04.724261+00:00",
-  "authorization": "User reopened model development after V2 failed; local computer only, no cloud fees. README and GitHub publication follow successful verification.",
+  "authorization": "Local training and inference on the available computer with no paid cloud compute. This round follows the V2 quality failure.",
   "known_evidence": [
     "V2 train/dev exploratory 64-row diagnostic: answer action remains poorly learned on training examples; correct-prefix value and citation copying is near perfect.",
     "Mean completion NLL hides the hard action decision; nevertheless action tokens account for over 99% of observed residual NLL, so loss weighting is not established as the solution.",

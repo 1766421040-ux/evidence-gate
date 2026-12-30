@@ -1,0 +1,87 @@
+{
+  "format": "evidence-gate-catalogue-v1",
+  "task": "One decision after the last lookup. No remaining budget. All labels from a separate key.",
+  "controls_sha256": "f5675b815f7850a7a6b8dd279d8b8312aa188065f42a723369592b7c8873f520",
+  "transfer": "36 separately authored, synthetic English catalogues. No tuning on these outputs.",
+  "primary": "All of action, days and citation set correct on both visible and complete evidence.",
+  "methods": [
+    "legacy",
+    "post",
+    "pre",
+    "official4",
+    "bm25",
+    "scope4",
+    "scope",
+    "active_all",
+    "veto",
+    "legacy_rule",
+    "full_rule",
+    "scope_rule"
+  ],
+  "generation": "One free generation per distinct public message tuple, unmodified text and IDs.",
+  "inference": {
+    "device": "mps",
+    "batch_size": 8,
+    "max_new_tokens": 72,
+    "dtype": "bfloat16",
+    "decoding": "greedy"
+  },
+  "checkpoint": {
+    "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+    "base_snapshot_sha256": "74bf6dd08049d862b3bd56ac2a84a8e1980ae93acfad71612a9ea00548e887b7",
+    "base_files": {
+      "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "adapter_sha256": "8f4416485a369460f97b0cf47ec2e56e298588c46d3df60c3e94b31541715c19",
+    "checkpoint_step": 2400,
+    "checkpoint_sha256": "025da321c750ee4319e2086f378efcef888b6c45814ee31cbac3235770266771",
+    "training_data_sha256": "f684041829641485a06650ebb1b7152c9bf9851b08b05f47b0c50ebb520e3876",
+    "training_config_sha256": "0fce6557c90906eec4c7fdac6a96222e135ffa3c2e0f6b9491c03a83d5678781",
+    "adapter_config_sha256": "1b2f9300f84334d7d3024d34e77014d1f72e1c251ef5d434055b046ce814947d",
+    "adapter_training_binding_verified": true,
+    "base_dtype": "torch.bfloat16",
+    "adapter_dtypes": [
+      "torch.float32"
+    ]
+  },
+  "sources": {
+    "scripts/catalogue.py": "15a7a96f51288061ba33d2173a1ceb6b44d3c02831823bea87d4ca071519c1ab",
+    "scripts/catalogue_cases.py": "fff513a9752b401c64d26a6d61483944dedc38d6d019993a607f5bf6c05cfbbc",
+    "scripts/calendar_probe.py": "02a8f01bdc5ed62fbc0954deac178cbb05f19a7e1852bad4ec997682263d9c20",
+    "src/evidence_gate/catalogue.py": "b2b575f885494293843c63ff65593968eaba8dddcd43289f8657d382da8b9fcd",
+    "src/evidence_gate/catalogue_probe.py": "24f7f6300104ed37bcc730eb554cd90cf15e4d600e0d7e1dc2fa3498cf536cb3",
+    "src/evidence_gate/data.py": "a2db3e0b351ed2b3f329ed41618a41759417ffd7b428e8f7fde4ba03d05eb711",
+    "src/evidence_gate/evaluation.py": "39adabdf16cb7eab666ea229e3003dc905ce91cbf47668bee6e92860cc31d89c",
+    "src/evidence_gate/agent.py": "e980e806659ae4084bf11d6d6209d3a7d7c27c5d4d8e01ae5f3a407cef940a57",
+    "src/evidence_gate/temporal.py": "629985c1f8e4c0bbf8b5bb52784364e3497323d9a9d476a3a4e8728de9fd95e0",
+    "src/evidence_gate/hf_policy.py": "79de62d80d6b793fbbe434f6e243ce98adf1bfbd71bc407270b86237dbb87328",
+    "src/evidence_gate/training.py": "5e6a47a9285110bf263aa1f4e9776ab3385b23d5b443586db4d3df29ece7024a"
+  },
+  "inputs": {
+    "transfer_file": "c07fb6a898986fc4b5d790b6a98b398bc34944c285f61c74c7091be9b4d753aa",
+    "rows": {
+      "controls": 162,
+      "transfer": 36
+    },
+    "questions_sha256": "6cfe83c0c6f8bdd8511330cf184dba0e4d0fcf122daa42194e9a0511b08cb81e",
+    "ordered_prompt_sha256": "f373159035b9150cfccc6e8449ee331b2b2aaa6b63c5be46cc4cafe71584d821",
+    "links_sha256": "25452cfd44d9ef8168c52e4671d7e96a66ca2d6897ad836e8e76c495ee9297e7",
+    "unique_prompts": 970,
+    "unique_by_view": {
+      "legacy": 127,
+      "post": 119,
+      "pre": 143,
+      "official4": 155,
+      "bm25": 166,
+      "scope4": 141,
+      "scope": 144,
+      "active_all": 198
+    }
+  }
+}
