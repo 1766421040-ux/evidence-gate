@@ -2,6 +2,8 @@
 
 简体中文 · [English](README.en.md) · [![Verify EvidenceGate](https://github.com/1766421040-ux/evidence-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/1766421040-ux/evidence-gate/actions/workflows/ci.yml)
 
+**[在线演示 · 检查时区冲突](https://1766421040-ux.github.io/1766421040-ux/replay/evidence-gate.html)** · [全部项目](https://1766421040-ux.github.io/1766421040-ux/#projects)
+
 EvidenceGate 用来检查检索问答系统在什么情况下应该回答、继续搜索、请求澄清或拒答。它把一次决策放回原始材料中，分别检查检索器有没有漏掉关键条款、模型有没有读对数值，以及引用是否指向问题指定的产品、版本和日期。
 
 [下载证据核对页](https://raw.githubusercontent.com/1766421040-ux/evidence-gate/main/docs/witness.html) · [下载表格回放](experiments/retention/demo.html?raw=1) · [查看模型的三次错误](docs/demo.md)

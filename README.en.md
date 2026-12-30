@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · English · [![Verify EvidenceGate](https://github.com/1766421040-ux/evidence-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/1766421040-ux/evidence-gate/actions/workflows/ci.yml)
 
+**[Inspect conflicting offsets (Chinese demo)](https://1766421040-ux.github.io/1766421040-ux/replay/evidence-gate.html)** · [All projects](https://1766421040-ux.github.io/1766421040-ux/?lang=en#projects)
+
 EvidenceGate evaluates when a retrieval agent should answer, search again, ask for clarification, or abstain. It checks each decision against both the documents the agent saw and the full catalogue. This lets you trace a bad answer to a missed policy, a misread value, an expired document, or a citation to the wrong table cell.
 
 [Download the evidence replay](https://raw.githubusercontent.com/1766421040-ux/evidence-gate/main/docs/witness.html) · [Download the table replay](experiments/retention/demo.html?raw=1) · [Inspect the three model failures](docs/demo.md)
