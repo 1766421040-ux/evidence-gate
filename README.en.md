@@ -99,13 +99,16 @@ In the [pinned Microsoft Entra tables](experiments/retention/provenance.md), ord
 | --- | ---: | ---: |
 | Correct report and license / 108 | 81 | 106 |
 | Correct value read from the chosen cell / 108 | 96 | 106 |
-| Correct answer in an independent call / 108 | 79 | 67 |
+| Correct answer in an independent call, original menu / 108 | 79 | 67 |
 
-The same 18 facts recur in six column orders. Choosing a cell and choosing a value are separate requests under each of two layouts, for a total of 432 calls. The questions supply both lookup keys, so a keyed table lookup gets all 108 locations right. The [case study and MLX instructions](experiments/retention/README.md) describe the fixed answer menus and the separate Qwen3-14B evaluation.
+The [first run](experiments/retention/README.md) asked about the same 18 facts in six column orders. Choosing a cell and choosing a value were separate requests under each layout, for a total of 432 calls. The questions supply both lookup keys, so a keyed table lookup gets all 108 locations right.
+
+Repeating the license in each cell cost 12 correct answers on the original menu. Reversing the six choices while keeping each number with its value reversed that result. The count rose from 68 to 76. The [follow-up](experiments/retention/menus/README.md) includes 648 new prompts and 12 repeats. Across all four menus, the model answered the same question in the same column order correctly every time in 44 of 108 cases with headers alone and 42 with repeated labels.
 
 ```sh
 PYTHONPATH=src python3 scripts/retention.py verify --case signin --plan P2
 PYTHONPATH=src python3 scripts/retention.py counterexample
+PYTHONPATH=src python3 scripts/retention_menu.py verify --case signin --plan P2
 ```
 
 ## What the LoRA learned with three documents supplied

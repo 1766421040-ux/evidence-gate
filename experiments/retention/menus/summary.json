@@ -1,0 +1,173 @@
+{
+  "header": {
+    "both": {
+      "columnMatches": {
+        "digit": 6,
+        "n": 72,
+        "position": 6
+      },
+      "correct": 84,
+      "lower": 84,
+      "outside": 1,
+      "tied": 2,
+      "tokens": 31536,
+      "upper": 85,
+      "vsOriginal": {
+        "changed": 37,
+        "fixed": 18,
+        "lost": 13
+      }
+    },
+    "code": {
+      "columnMatches": {
+        "digit": 3,
+        "n": 72,
+        "position": 7
+      },
+      "correct": 81,
+      "lower": 81,
+      "outside": 0,
+      "tied": 0,
+      "tokens": 31536,
+      "upper": 81,
+      "vsOriginal": {
+        "changed": 26,
+        "fixed": 12,
+        "lost": 10
+      }
+    },
+    "order": {
+      "columnMatches": {
+        "digit": 15,
+        "n": 72,
+        "position": 11
+      },
+      "correct": 68,
+      "lower": 68,
+      "outside": 1,
+      "tied": 0,
+      "tokens": 31536,
+      "upper": 68,
+      "vsOriginal": {
+        "changed": 36,
+        "fixed": 11,
+        "lost": 22
+      }
+    },
+    "original": {
+      "columnMatches": {
+        "digit": 15,
+        "n": 72,
+        "position": 15
+      },
+      "correct": 79,
+      "lower": 78,
+      "outside": 3,
+      "tied": 2,
+      "tokens": 31536,
+      "upper": 79
+    },
+    "robust": 44,
+    "stable": 46
+  },
+  "inline": {
+    "both": {
+      "columnMatches": {
+        "digit": 7,
+        "n": 72,
+        "position": 7
+      },
+      "correct": 82,
+      "lower": 82,
+      "outside": 2,
+      "tied": 1,
+      "tokens": 34776,
+      "upper": 82,
+      "vsOriginal": {
+        "changed": 42,
+        "fixed": 25,
+        "lost": 10
+      }
+    },
+    "code": {
+      "columnMatches": {
+        "digit": 1,
+        "n": 72,
+        "position": 22
+      },
+      "correct": 72,
+      "lower": 72,
+      "outside": 6,
+      "tied": 0,
+      "tokens": 34776,
+      "upper": 72,
+      "vsOriginal": {
+        "changed": 26,
+        "fixed": 14,
+        "lost": 9
+      }
+    },
+    "order": {
+      "columnMatches": {
+        "digit": 9,
+        "n": 72,
+        "position": 5
+      },
+      "correct": 76,
+      "lower": 76,
+      "outside": 4,
+      "tied": 0,
+      "tokens": 34776,
+      "upper": 76,
+      "vsOriginal": {
+        "changed": 43,
+        "fixed": 23,
+        "lost": 14
+      }
+    },
+    "original": {
+      "columnMatches": {
+        "digit": 28,
+        "n": 72,
+        "position": 28
+      },
+      "correct": 67,
+      "lower": 67,
+      "outside": 2,
+      "tied": 2,
+      "tokens": 34776,
+      "upper": 68
+    },
+    "robust": 42,
+    "stable": 49
+  },
+  "inlineVsHeader": {
+    "both": {
+      "changed": 34,
+      "fixed": 12,
+      "lost": 14
+    },
+    "code": {
+      "changed": 29,
+      "fixed": 9,
+      "lost": 18
+    },
+    "order": {
+      "changed": 35,
+      "fixed": 16,
+      "lost": 8
+    },
+    "original": {
+      "changed": 33,
+      "fixed": 10,
+      "lost": 22
+    }
+  },
+  "repeats": {
+    "choiceChanges": 0,
+    "n": 12,
+    "outsideChanges": 0,
+    "scoreChanges": 0,
+    "tokenChanges": 0
+  }
+}

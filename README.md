@@ -99,13 +99,16 @@ PYTHONPATH=src python3 scripts/export_catalogue.py --output runs/catalogue.html
 | --- | ---: | ---: |
 | 引对报告和许可证 / 108 | 81 | 106 |
 | 按引文读出正确值 / 108 | 96 | 106 |
-| 独立选对答案 / 108 | 79 | 67 |
+| 独立选对答案，原菜单 / 108 | 79 | 67 |
 
-18 个事实各换 6 种列序，两种标法分别进行选格和选值，共 432 次独立请求。题干已给出报告和许可证，按键查表即可找对全部 108 个位置。实验只检验这组表格和限定选项下的读取表现。[逐题结果与错例](experiments/retention/README.md)包含独立的 MLX 推理说明。
+[首轮](experiments/retention/README.md)把 18 个事实各换 6 种列序，两种标法分别进行选格和选值，共 432 次独立请求。题干已给出报告和许可证，按这两个字段查表即可找对全部 108 个位置。
+
+给每格补上许可证后，为什么引对位置的次数增加，直接答对的次数反而少了 12 次？把六个选项连同编号倒过来排，再比较两种标法，答对的次数从 68 升到 76。[更换选项的对照实验](experiments/retention/menus/README.md)保留了新增的 660 次推理记录。原来的降幅取决于菜单怎么写。只写表头时，108 次提问里有 44 次换四种菜单都答对，每格标注时有 42 次。
 
 ```sh
 PYTHONPATH=src python3 scripts/retention.py verify --case signin --plan P2
 PYTHONPATH=src python3 scripts/retention.py counterexample
+PYTHONPATH=src python3 scripts/retention_menu.py verify --case signin --plan P2
 ```
 
 ## 给定三份材料时，LoRA 学到了什么

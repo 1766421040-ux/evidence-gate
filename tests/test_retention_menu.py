@@ -111,3 +111,52 @@ def test_wrong_position_and_wrong_digit_use_the_same_denominator(kind):
         }
     result = menus.column_matches(decisions, kind)
     assert result == dict(n=72, digit=72, position=0 if kind in ("code", "order") else 72)
+
+
+def test_published_answers_against_the_options_as_printed():
+    """Decode the winning digit without using the grader's digit-to-value map."""
+    import json
+
+    rows, report = menus.verify(TABLE, menus.DATA)
+    primary = probe.verify(TABLE, probe.DATA)
+    raw = iter(map(json.loads, (menus.DATA / "scores.jsonl").read_text(encoding="utf-8").splitlines()))
+    totals = {layout: dict.fromkeys(menus.DESIGNS, 0) for layout in probe.FORMATS}
+    for row, first, (original, target, entry) in zip(rows, primary, menus.baseline(TABLE), strict=True):
+        assert row["scores"]["original"]["correct"] == first["rightDirect"]
+        assert row["scores"]["original"]["answer"] == first["direct"]
+        # Check the repeat, but keep the original measurement for scoring.
+        if (target.report, target.plan) == ("signin", "P2"):
+            assert next(raw)["rendered"] == rendered(original)
+        for kind in menus.DESIGNS:
+            req, _ = menus.design(original, kind)
+            record = entry if kind == "original" else next(raw)
+            assert record["rendered"] == rendered(req)
+            digit = str(record["scores"].index(max(record["scores"])) + 1)
+            label = dict(displayed(req))[digit]
+            assert label == probe.VALUES[row["scores"][kind]["answer"]]
+            totals[row["layout"]][kind] += label == probe.VALUES[TABLE.value(target)]
+    assert next(raw, None) is None and len(rows) == 216
+    assert report["repeats"]["n"] == 12
+    for kind, delta in report["inlineVsHeader"].items():
+        assert totals["inline"][kind] - totals["header"][kind] == delta["fixed"] - delta["lost"]
+        for layout, counts in totals.items():
+            info = report[layout][kind]
+            assert info["correct"] == counts[kind]
+            assert info["columnMatches"]["n"] == 72
+            assert report[layout]["robust"] <= counts[kind] <= info["upper"]
+            assert info["lower"] <= counts[kind]
+            if kind != "original":
+                pair = info["vsOriginal"]
+                assert counts[kind] - counts["original"] == pair["fixed"] - pair["lost"]
+                assert pair["fixed"] + pair["lost"] <= pair["changed"] <= 108
+
+
+@pytest.mark.parametrize("file", ("receipt.json", "summary.json", "scores.jsonl"))
+def test_altered_menu_archive_is_rejected(tmp_path, file):
+    import shutil
+
+    for name in ("receipt.json", "summary.json", "scores.jsonl"):
+        shutil.copyfile(menus.DATA / name, tmp_path / name)
+    (tmp_path / file).write_text("{}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="changed"):
+        menus.verify(TABLE, tmp_path)

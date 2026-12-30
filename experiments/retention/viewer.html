@@ -91,6 +91,33 @@ header {font-size:12px;gap:4px}
 form button,select {font-size:13px;padding:4px}
 .tabs button {font-size:13px;padding:5px 8px}
 }
+#compare,#menus {margin-top:14px}
+#compare table {table-layout:fixed;margin:8px 0}
+#compare th:first-child {width:25%}
+#compare :is(th,td):not(:first-child) {text-align:right}
+#compare td:last-child {font-weight:650}
+#compare .tabs button {font-size:13px}
+@media(max-width:540px){
+#compare th,#compare td {font-size:12px;padding:5px 2px}
+}
+#menus details {padding:0;border:0}
+#menus summary {color:var(--green);font-size:14px}
+#menus .bar button {font-size:14px}
+#menus button:disabled {opacity:.55;cursor:default}
+.menu-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.menu-row article {background:var(--shade);padding:10px 12px;border-radius:6px}
+.menu-row h3 {font-size:14px;margin:0 0 4px}
+.menu-row strong,.menu-row small {display:block}
+.menu-row ol {padding-left:2em;font-size:14px;font-variant-numeric:tabular-nums}
+.menu-row li {padding:2px 0 2px 5px}
+.menu-row li::marker {color:var(--muted);font-size:12px}
+.menu-row li.picked {background:var(--ink);color:white;border-radius:4px}
+@media(max-width:700px){
+.menu-row {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.menu-row article {padding:8px}
+.menu-row ol {padding-left:1.55em;font-size:13px}
+.menu-row li {padding-left:3px}
+}
 </style>
 <main>
 <header><b>EvidenceGate · 表格引用</b><span>Qwen3-14B　离线回放</span></header>
@@ -119,21 +146,48 @@ form button,select {font-size:13px;padding:4px}
 <dl>
 <dt>按指定行列查表</dt><dd id="target"></dd>
 <dt>让模型选字母，程序照格读数</dt><dd id="cited"></dd>
-<dt>另起一次对话，直接从六个答案中选</dt><dd id="direct"></dd>
+<dt>另起一次对话，直接从原菜单中选答案</dt><dd id="direct"></dd>
 </dl>
 <h2 id="decision"></h2><p id="reason"></p>
 <small id="other"></small>
 </aside>
 </div>
+<section id="menus">
+<div class="bar"><h2>同一道题换四种菜单</h2><button id="next-menu">下一处菜单变化 →</button></div>
+<p>只改选项。换次序时把六项倒过来排，换编号时用 7 减去原编号。四次都单独问答案，选格题只做了第一轮。</p>
+<div aria-live="polite">
+<b id="menu-focus"></b>
+<div class="menu-row" id="answers"></div>
+<p id="menu-state"></p>
+</div>
+<details id="menu-detail">
+<summary>查看六项的次序、编号和最高分判定</summary>
+<p>每列从上到下按展示顺序排列。左边的小数字是位置，等号前的数字是模型可选的编号。深色底标出最终选择。最高分并列时选编号较小的一项。</p>
+<div class="menu-row" id="choices"></div>
+<p id="menu-rates"></p>
+</details>
+</section>
+<section id="compare">
+<div class="bar"><h2>把许可证写进每格，直接答对的次数会增加吗？</h2>
+<div class="tabs" role="group" aria-label="统计范围">
+<button id="all-questions" aria-pressed="true">全部问题</button>
+<button id="one-question" aria-pressed="false">只看当前问题</button>
+</div></div>
+<p id="group-size"></p>
+<table aria-label="按菜单比较两种标法"><thead><tr><th>菜单</th><th>仅表头</th><th>每格</th><th>改对</th><th>改错</th><th>净增</th></tr></thead>
+<tbody id="paired"></tbody></table>
+<p id="group-result" aria-live="polite"></p>
+<small>每行比较同一问题、同一列序下的两种标法。改对和改错只数对错发生变化的回答。两次都答错时，即使选项变了，也不计入这两列。</small>
+</section>
 <section id="score">
-<h2>同一批问题，两种标法</h2>
-<p>每种标法下，18 个问题各换 6 种列序。模型选格 108 次，另问答案 108 次。最后一列按题计，其余各列按次计。</p>
+<h2>第一轮用原菜单，两种标法各答对多少？</h2>
+<p>第一轮共调用 432 次。每种标法下，18 个问题各换 6 种列序。模型选格 108 次，另问原菜单上的答案 108 次。最后一列按题计，其余各列按次计。</p>
 <table><thead><tr><th>许可证位置</th><th>引对格</th><th>照格<br>读对</th><th>直接<br>答对</th><th>六次均<br>引对</th></tr></thead>
 <tbody id="results"></tbody></table>
 <p id="contrast"></p><p id="hidden"></p>
 </section>
 <details>
-<summary>查看本题英文输入和选项</summary>
+<summary>查看第一轮的英文输入和选项</summary>
 <p>两次调用共用下表，各自在新上下文里提问。只比较允许字符的下一词元分数。下方 token 数包含系统提示和聊天模板。</p>
 <pre id="block"></pre>
 <b id="cell-info"></b><pre id="cell"></pre>
@@ -145,7 +199,7 @@ form button,select {font-size:13px;padding:4px}
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const {facts, rows, summary, blocks, endings} = JSON.parse($("run").textContent);
+const {facts, rows, summary, blocks, endings, options, totals, choices} = JSON.parse($("run").textContent);
 const names = {audit:"审计日志", signin:"登录", mfa:"多重验证使用情况", graph:"Graph 活动日志",
   risky_user:"风险用户", risky_signin:"有风险的登录"};
 const values = {"7d":"7 天", "30d":"30 天", "90d":"90 天", unavailable:"不提供",
@@ -194,6 +248,77 @@ for (const kind of Object.keys(labels)) {
 }
 const {fixed,lost} = summary.inlineVsHeader;
 $("contrast").textContent = "每格多写一次许可证后，改对了 "+fixed+" 次引用，也改错了 "+lost+" 次。";
+const variants = {original:"原菜单",order:"只换次序",code:"只换编号",both:"两者都换"};
+const byRow = new Map(rows.map((row,i) => [row, choices[i]]));
+const distinct = r => new Set(Object.values(byRow.get(r)).map(c => c.answer)).size;
+const changed = rows.filter(r => distinct(r) > 1);
+$("next-menu").hidden = !changed.length;
+let singleQuestion = false;
+$("one-question").onclick = () => {singleQuestion = true; draw();};
+$("all-questions").onclick = () => {singleQuestion = false; draw();};
+const findPair = (a,b) => a.report === b.report && a.plan === b.plan && a.order === b.order;
+const pairs = rows.filter(a => a.layout === "header").map(a =>
+  [a, rows.find(b => b.layout === "inline" && findPair(a,b))]);
+function showComparison(r) {
+  $("one-question").setAttribute("aria-pressed",singleQuestion);
+  $("all-questions").setAttribute("aria-pressed",!singleQuestion);
+  const chosen = singleQuestion ? pairs.filter(([a]) => a.report === r.report && a.plan === r.plan) : pairs;
+  const scope = singleQuestion ? names[r.report]+" · "+r.plan : "18 个问题";
+  $("group-size").textContent = scope+"，每题换 6 种列序。每个菜单、每种标法各答 "+chosen.length+" 次。";
+  $("paired").replaceChildren();
+  for (const [key,title] of Object.entries(variants)) {
+    let header = 0, inline = 0, fixed = 0, lost = 0;
+    for (const [a,b] of chosen) {
+      const before = byRow.get(a)[key].correct, after = byRow.get(b)[key].correct;
+      if (before) header++;
+      if (after) inline++;
+      if (!before && after) fixed++;
+      if (before && !after) lost++;
+    }
+    const tr = add($("paired"),"tr","");
+    add(tr,"th",title).scope = "row";
+    for (const count of [header,inline,fixed,lost]) add(tr,"td",count);
+    const delta = fixed-lost;
+    add(tr,"td",delta > 0 ? "+"+delta : delta).className = delta > 0 ? "good" : delta < 0 ? "bad" : "";
+  }
+  const allRight = i => chosen.filter(pair => Object.values(byRow.get(pair[i])).every(d => d.correct)).length;
+  $("group-result").textContent = "四种菜单都答对的次数，只有表头时为 "+allRight(0)+"，每格标注后为 "+allRight(1)+"。";
+}
+function showMenus(r) {
+  showComparison(r);
+  const stats = totals[r.layout], n = summary[r.layout].n;
+  $("menu-focus").textContent = names[r.report]+" · "+r.plan+"　"+r.order.split("-").join(" / ")+
+    "　"+labels[r.layout]+"　查表得 "+values[r.expected];
+  $("answers").replaceChildren();
+  $("choices").replaceChildren();
+  for (const [key,title] of Object.entries(variants)) {
+    const a = byRow.get(r)[key], menu = options[key];
+    const pos = 1 + menu.findIndex(([digit]) => digit === a.digit);
+    const card = add($("answers"),"article","");
+    add(card,"h3",title);
+    add(card,"strong",compact[a.answer]+(a.correct ? " · 对" : " · 错")).className = a.correct ? "good" : "bad";
+    add(card,"small","编号 "+a.digit+" · 第 "+pos+" 项");
+    const detail = add($("choices"),"article","");
+    add(detail,"h3",title);
+    const list = add(detail,"ol","");
+    for (const [digit,value] of menu) {
+      const item = add(list,"li",digit+" = "+compact[value]);
+      if (a.digit === digit) item.className = "picked";
+    }
+    add(detail,"small",a.tied ? (a.upper ? "并列最高，含正确项" : "并列最高，无正确项") : "最高分唯一");
+    add(detail,"small",a.outside ? "全词表首选在菜单外" : "全词表首选在菜单内");
+    add(detail,"small","答对 "+stats[key].correct+"/"+n+" 次");
+  }
+  const count = distinct(r);
+  $("menu-state").textContent = count > 1 ? "按编号还原后，四次给出了 "+count+" 种答案。" :
+    (r.rightDirect ? "四个菜单都答对了。" : "四个菜单给出了同一个错误答案。");
+  $("menu-rates").textContent = labels[r.layout]+"的 "+n+" 次提问中，有 "+stats.stable+
+    " 次换菜单后答案不变，有 "+stats.robust+" 次在四个菜单下都答对。";
+  const index = changed.indexOf(r);
+  $("next-menu").disabled = changed.length === 1 && index === 0;
+  $("next-menu").onclick = () => show(changed[(index+1)%changed.length]);
+}
+
 function show(r) {
   for (const id of ["report","plan","order"]) $(id).value = r[id];
   layout = r.layout;
@@ -245,8 +370,12 @@ function draw() {
   $("other").textContent = labels[other.layout]+"时，模型选了 "+describe(other)+"，"+
     (other.rightCell ? "引用正确。" : "引用有误。");
   const s = summary[layout];
-  $("hidden").textContent = labels[layout]+"时，只核对照格读出的值会放过 "+s.hidden+
-    " 次错引。其中 "+s.agreeAtRightValue+" 次连独立回答也给出了相同的正确值。";
+  const errors = s.n - s.rightCell;
+  $("hidden").textContent = labels[layout]+"时，"+(s.hidden ?
+    "只核对照格读出的值会放过 "+s.hidden+" 次错引。"+
+      (s.agreeAtRightValue ? "其中 "+s.agreeAtRightValue+" 次连独立回答也给出了相同的正确值。" : "") :
+    (errors ? errors+" 次错引读数也错了，核对读数就能发现。" : "没有错引。"));
+  showMenus(r);
   $("block").textContent = blocks[order+"-"+layout];
   for (const kind of ["cell","value"]) {
     $(kind).textContent = "Report:" + endings[report+"-"+plan+"-"+kind];
